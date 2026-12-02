@@ -1,0 +1,42 @@
+name: decompile
+on:
+  push:
+    paths: ['.github/workflows/decompile.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decompile:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Telecharger la version en ligne
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force original | Out-Null
+          Invoke-WebRequest 'https://optimiseur.brawk-cards.com/BrawkOpti.exe' -OutFile original/BrawkOpti.exe
+          $h = (Get-FileHash original/BrawkOpti.exe -Algorithm SHA256).Hash.ToLower()
+          if ($h -ne 'af8d46f32ce474f0791e0a6aba03792ee7ea72ae36226f3dc0af43384d89c00f') { throw "empreinte inattendue $h" }
+      - name: Decompiler
+        shell: pwsh
+        run: |
+          dotnet tool install -g ilspycmd
+          ilspycmd -p -o src original/BrawkOpti.exe
+          Get-ChildItem -Recurse src | Select-Object FullName, Length | Format-Table -AutoSize | Out-String -Width 300
+      - name: Essai de compilation
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          dotnet build src -c Release 2>&1 | Tee-Object -FilePath build-original.log
+      - name: Enregistrer le code
+        shell: pwsh
+        run: |
+          git config user.name 'brawk-opti-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          Remove-Item -Recurse -Force src/bin, src/obj -ErrorAction SilentlyContinue
+          git add -A
+          git commit -m 'Code de Brawk Opti 2.5.1 recupere depuis l exe'
+          git push
