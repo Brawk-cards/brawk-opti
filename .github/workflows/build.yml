@@ -31,7 +31,7 @@ jobs:
             $out = New-Object IO.MemoryStream
             $gz.CopyTo($out)
             [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\p.patch", $out.ToArray())
-            git apply --whitespace=nowarn "$env:RUNNER_TEMP\p.patch"
+            git apply --unidiff-zero --whitespace=nowarn "$env:RUNNER_TEMP\p.patch"
             if ($LASTEXITCODE -ne 0) { throw "La modification $($f.Name) ne s'applique pas" }
             git rm -q $f.FullName
             $applied = $true
