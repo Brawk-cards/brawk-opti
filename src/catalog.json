@@ -1,0 +1,1902 @@
+{
+ "version": 2,
+ "sections": [
+  {
+   "id": "diag",
+   "title": "Diagnostic : ce que je te recommande",
+   "desc": "Tout ce que l'analyse conseille pour ton PC, au même endroit : virus, BIOS, réglages, programmes, nettoyage et stream. Décoche ce que tu ne veux pas. Les cases sont liées aux onglets en dessous.",
+   "dynamic": false,
+   "summary": true,
+   "appOnly": false,
+   "groups": null,
+   "tips": null
+  },
+  {
+   "id": "base",
+   "title": "Avant de commencer",
+   "desc": "Toujours fait en premier, ne peut pas être décoché.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": null
+  },
+  {
+   "id": "secu",
+   "title": "Sécurité et virus",
+   "desc": "Microsoft Defender, menaces détectées, programmes risqués (cracks, activateurs, triche) avec leur emplacement, fichiers suspects et exclusions de l'antivirus. Rien n'est supprimé si tu ne le coches pas.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": [
+    [
+     "def",
+     "Antivirus"
+    ],
+    [
+     "threat",
+     "Menaces détectées par Defender"
+    ],
+    [
+     "prog",
+     "Programmes risqués installés"
+    ],
+    [
+     "file",
+     "Fichiers et dossiers suspects"
+    ],
+    [
+     "excl",
+     "Exclusions de l'antivirus"
+    ]
+   ],
+   "tips": null
+  },
+  {
+   "id": "maj",
+   "title": "Mises à jour",
+   "desc": "Pilote de la carte graphique et programmes à jour : moins de bugs, moins de failles et souvent plus de FPS.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": null
+  },
+  {
+   "id": "bios",
+   "title": "BIOS",
+   "desc": "Des réglages qu'aucun programme ne peut faire à ta place. Ce que tu coches est ajouté à une liste « BIOS-a-faire.txt » sur ton Bureau, avec les menus à ouvrir pour ta carte mère.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": null
+  },
+  {
+   "id": "power",
+   "title": "Puissance",
+   "desc": "Le processeur et les périphériques restent à fond pendant que tu joues.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": null
+  },
+  {
+   "id": "game",
+   "title": "Jeu et stream",
+   "desc": "Windows donne la priorité au jeu et arrête d'enregistrer en douce.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": null
+  },
+  {
+   "id": "net",
+   "title": "Réseau",
+   "desc": "Moins de coupures et plus d'upload pour le stream.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": null
+  },
+  {
+   "id": "light",
+   "title": "Windows plus léger",
+   "desc": "Moins de services et de pubs qui tournent en fond.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": null
+  },
+  {
+   "id": "obs",
+   "title": "OBS Studio",
+   "desc": "Pour que le stream ne lag pas quand le jeu pousse la carte graphique. Ferme OBS avant d'appliquer : il réécrit ses réglages en quittant.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": [
+    "Paramètres > Sortie : encodeur NVIDIA NVENC, AMD ou Intel QSV. Jamais x264 quand tu joues sur le même PC.",
+    "Garde le débit sous 75 % de ton upload (fais un test de débit). Pour Twitch, 6000 kb/s maximum.",
+    "Vidéo : 1080p 60 i/s si ta carte suit, sinon 936p ou 720p 60 avec le filtre Lanczos.",
+    "Utilise « Capture de jeu » plutôt que « Capture d'écran » : beaucoup moins de charge.",
+    "Limite les FPS du jeu (fréquence de ton écran, ou un peu en dessous) pour laisser 10 à 20 % de carte graphique au stream. Dead by Daylight est déjà bloqué à 120 i/s.",
+    "Si ton PC est juste, coupe l'aperçu d'OBS pendant le live (clic droit sur l'aperçu)."
+   ]
+  },
+  {
+   "id": "tiktok",
+   "title": "TikTok LIVE Studio",
+   "desc": "Pour que TikTok LIVE Studio ne saccade pas pendant que tu joues.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": [
+    "Dans les paramètres de TikTok LIVE Studio, choisis l'encodeur matériel (NVIDIA, AMD ou Intel) s'il est proposé.",
+    "Si le live saccade, baisse d'abord la fréquence d'images à 30 i/s, puis la résolution ou le débit.",
+    "Retire de la scène les sources inutiles (navigateur, vidéos en boucle) : chacune coûte de la carte graphique.",
+    "Branche le PC en Ethernet plutôt qu'en Wi-Fi : c'est la première cause de coupures en live."
+   ]
+  },
+  {
+   "id": "dual",
+   "title": "Double stream (OBS + TikTok Studio)",
+   "desc": "Les deux logiciels de stream en même temps que le jeu. Chaque option s'applique aux deux d'un coup.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": [
+    "Deux streams, c'est deux envois : additionne les deux débits et garde le total sous 70 % de ton upload (6000 + 4000 kb/s, il faut au moins 15 Mb/s en upload).",
+    "Mets les deux sur l'encodeur de la carte graphique : une NVIDIA ou AMD récente gère plusieurs encodages en même temps presque sans perte.",
+    "Une seule capture du jeu : dans TikTok LIVE Studio, ajoute la caméra virtuelle d'OBS comme source au lieu de capturer le jeu une deuxième fois.",
+    "Limite les FPS du jeu pour garder de la marge à la carte graphique.",
+    "Coupe les overlays que tu n'utilises pas pendant le live (Discord, Steam, NVIDIA)."
+   ]
+  },
+  {
+   "id": "apps",
+   "title": "Programmes installés",
+   "desc": "Trouvés par l'analyse. Ceux qui sont recommandés à la suppression sont cochés ; le reste, c'est toi qui choisis. Les programmes risqués sont dans Sécurité et virus.",
+   "dynamic": true,
+   "summary": false,
+   "appOnly": false,
+   "groups": [
+    [
+     "bad",
+     "Recommandé de supprimer"
+    ],
+    [
+     "opt",
+     "À toi de voir"
+    ],
+    [
+     "other",
+     "Autres programmes"
+    ]
+   ],
+   "tips": null
+  },
+  {
+   "id": "startup",
+   "title": "Démarrage automatique",
+   "desc": "Ce qui se lance tout seul quand tu allumes le PC. Coché = désactivé au démarrage (le programme reste installé et marche quand tu l'ouvres).",
+   "dynamic": true,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": null
+  },
+  {
+   "id": "store",
+   "title": "Applis Windows préinstallées",
+   "desc": "Applis Microsoft livrées avec Windows. Elles se réinstallent depuis le Microsoft Store si tu changes d'avis.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": null
+  },
+  {
+   "id": "clean",
+   "title": "Nettoyage",
+   "desc": "Libère de la place, comme CCleaner. Les fichiers en cours d'utilisation et les applis ouvertes sont ignorés.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": false,
+   "groups": null,
+   "tips": null
+  },
+  {
+   "id": "ram",
+   "title": "Nettoyeur de RAM automatique",
+   "desc": "Dans l'application seulement : elle tourne réduite près de l'horloge et vide automatiquement le cache de la RAM (la « Mise en cache » du Gestionnaire des tâches) dès qu'il dépasse la limite que tu choisis (1 Go conseillé), ou quand la RAM libre devient trop basse. Vérification toutes les X secondes, c'est toi qui choisis. Utile surtout avec 8 ou 16 Go, pour éviter les saccades quand la RAM est pleine.",
+   "dynamic": false,
+   "summary": false,
+   "appOnly": true,
+   "groups": null,
+   "tips": null
+  }
+ ],
+ "riskRe": "kms[ ._-]?(auto|pico|tools?|net|spico)|\\bkms\\b|activat(or|eur)|\\bcrack(ed|s)?\\b|keygen|\\bhack(s|ed|er)?\\b|pro[ ._-]?unlocker|\\bcheat(s|er)?\\b(?![ ._-]?engine)|anyps5",
+ "items": [
+  {
+   "id": "restore",
+   "sec": "base",
+   "group": null,
+   "cond": null,
+   "label": "Point de restauration",
+   "desc": "Une sauvegarde des réglages Windows pour tout annuler en deux minutes si quelque chose ne te plaît pas.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": true,
+   "pk": null,
+   "code": "Etape 'Point de restauration'\nSet-Reg 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SystemRestore' 'SystemRestorePointCreationFrequency' 0\ntry { Invoke-CimMethod -Namespace root/default -ClassName SystemRestore -MethodName Enable -Arguments @{ Drive = \"$env:SystemDrive\\\" } -ErrorAction Stop | Out-Null } catch {}\n$rp = $null\ntry { $rp = Invoke-CimMethod -Namespace root/default -ClassName SystemRestore -MethodName CreateRestorePoint -Arguments @{ Description = 'Avant Brawk Opti'; RestorePointType = [uint32]12; EventType = [uint32]100 } -ErrorAction Stop } catch {}\nif ($rp -and $rp.ReturnValue -eq 0) { Ok 'Point de restauration créé.' } else {\n  Write-Host \"   Le point de restauration n'a pas pu être créé.\" -ForegroundColor Yellow\n  Write-Host '@@NORESTORE@@'; Stop-Transcript | Out-Null; return\n}"
+  },
+  {
+   "id": "def-rt",
+   "sec": "secu",
+   "group": "def",
+   "cond": "rtoff",
+   "label": "Réactiver la protection en temps réel",
+   "desc": "La protection en temps réel de Defender est coupée : n'importe quel fichier peut s'installer sans être vérifié. Le script ouvre la bonne page de Sécurité Windows : mets l'interrupteur sur Activé.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Protection en temps réel'\nStart-Process 'windowsdefender://threatsettings'\nOk 'Sécurité Windows est ouvert : active la protection en temps réel.'"
+  },
+  {
+   "id": "def-update",
+   "sec": "secu",
+   "group": "def",
+   "cond": null,
+   "label": "Mettre à jour l'antivirus",
+   "desc": "Télécharge les dernières définitions de virus de Microsoft Defender avant l'analyse.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape \"Mise à jour de l'antivirus\"\ntry { Update-MpSignature -ErrorAction Stop; Ok 'Définitions à jour.' } catch { Info 'Mise à jour impossible (pas de connexion, ou un autre antivirus est actif).' }"
+  },
+  {
+   "id": "def-quick",
+   "sec": "secu",
+   "group": "def",
+   "cond": null,
+   "label": "Analyse antivirus rapide et nettoyage",
+   "desc": "Defender fouille les endroits où se cachent les virus (2 à 10 minutes), puis supprime ou met en quarantaine ce qu'il trouve.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Analyse antivirus rapide (2 à 10 minutes)'\nAnalyseDefender 'QuickScan'"
+  },
+  {
+   "id": "def-full",
+   "sec": "secu",
+   "group": "def",
+   "cond": null,
+   "label": "Analyse antivirus complète",
+   "desc": "Tout le disque : 30 minutes à 2 heures, et le PC rame un peu pendant ce temps. À faire si l'analyse rapide trouve quelque chose ou si tu as déjà installé un crack.",
+   "risk": "warn",
+   "reco": false,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Analyse antivirus complète (30 minutes à 2 heures)'\nAnalyseDefender 'FullScan'"
+  },
+  {
+   "id": "ultimate",
+   "sec": "power",
+   "group": null,
+   "cond": null,
+   "label": "Mode Performances ultimes",
+   "desc": "Le plan d'alimentation caché de Windows : le processeur ne se met jamais au ralenti. Consommation un peu plus haute au repos.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Mode Performances ultimes'\n$guid = $null\n$plan = @(powercfg /list | Select-String 'Optimiseur|Brawk Opti')\nif ($plan.Count -gt 0 -and ($plan[0].ToString() -match '([0-9a-fA-F-]{36})')) { $guid = $Matches[1] } else {\n  $out = (powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61) | Out-String\n  if ($out -match '([0-9a-fA-F-]{36})') { $guid = $Matches[1]; powercfg /changename $guid 'Performances ultimes (Brawk Opti)' | Out-Null }\n}\nif ($guid) { powercfg /setactive $guid; Ok 'Plan activé.' } else { Info 'Plan indisponible, plan actuel conservé.' }"
+  },
+  {
+   "id": "usb",
+   "sec": "power",
+   "group": null,
+   "cond": null,
+   "label": "Pas de mise en veille USB",
+   "desc": "Évite que Windows coupe ton micro, ta carte son USB, ton Stream Deck ou ta manette pour économiser de l'énergie.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Pas de mise en veille USB'\npowercfg /setacvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0\npowercfg /setactive SCHEME_CURRENT\nOk 'Veille sélective USB désactivée.'"
+  },
+  {
+   "id": "disk",
+   "sec": "power",
+   "group": null,
+   "cond": null,
+   "label": "Disques jamais en veille",
+   "desc": "Supprime le petit freeze quand un disque se réveille, surtout avec un deuxième disque pour les jeux.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Disques jamais en veille'\npowercfg /change disk-timeout-ac 0\nOk 'Veille des disques désactivée sur secteur.'"
+  },
+  {
+   "id": "trim-on",
+   "sec": "power",
+   "group": null,
+   "cond": "trimoff",
+   "label": "Réactiver le TRIM des SSD",
+   "desc": "Le TRIM est coupé sur ton PC : tes SSD ralentissent avec le temps et s'usent plus vite. Ce réglage le remet comme Windows le prévoit.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'TRIM des SSD'\nfsutil behavior set DisableDeleteNotify 0 | Out-Null\nOk 'TRIM réactivé.'"
+  },
+  {
+   "id": "pagefile",
+   "sec": "power",
+   "group": null,
+   "cond": null,
+   "label": "Fichier d'échange géré par Windows",
+   "desc": "Certains « optimiseurs » le désactivent : avec un jeu, Discord et un logiciel de stream ouverts, ça finit en plantage quand la mémoire est pleine. Windows règle sa taille tout seul.",
+   "risk": "safe",
+   "reco": false,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape \"Fichier d'échange géré par Windows\"\ntry { Set-CimInstance -InputObject (Get-CimInstance Win32_ComputerSystem) -Property @{ AutomaticManagedPagefile = $true } -ErrorAction Stop; Ok 'Géré par Windows (effectif après redémarrage).' } catch { Info 'Impossible de le modifier ici.' }"
+  },
+  {
+   "id": "visual",
+   "sec": "power",
+   "group": null,
+   "cond": null,
+   "label": "Moins d'animations et de transparence",
+   "desc": "Gain léger. Windows aura l'air plus plat : barre des tâches et menus sans effet de verre.",
+   "risk": "warn",
+   "reco": false,
+   "max": true,
+   "locked": false,
+   "pk": null,
+   "code": "Etape \"Moins d'animations et de transparence\"\nSet-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize' 'EnableTransparency' 0\nSet-Reg 'HKCU:\\Control Panel\\Desktop\\WindowMetrics' 'MinAnimate' '0' 'String'\nSet-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' 'TaskbarAnimations' 0\nSet-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' 'ListviewAlphaSelect' 0\nOk 'Effets réduits.'"
+  },
+  {
+   "id": "bgapps",
+   "sec": "power",
+   "group": null,
+   "cond": null,
+   "label": "Bloquer les applis du Store en arrière-plan",
+   "desc": "Les applis du Microsoft Store ne tournent plus quand elles sont fermées. Discord, Steam et les logiciels classiques ne sont pas concernés. Certaines notifications d'applis Store peuvent disparaître.",
+   "risk": "warn",
+   "reco": false,
+   "max": true,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Applis du Store en arrière-plan'\nSet-Reg 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy' 'LetAppsRunInBackground' 2\nOk 'Bloquées.'"
+  },
+  {
+   "id": "sysmain",
+   "sec": "power",
+   "group": null,
+   "cond": null,
+   "label": "Couper SysMain (préchargement)",
+   "desc": "Utile sur un vieux disque dur, presque inutile sur un SSD. Le couper évite des accès disque en fond. Les applis peuvent démarrer un peu moins vite.",
+   "risk": "adv",
+   "reco": false,
+   "max": true,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Couper SysMain'\nStop-Svc 'SysMain'"
+  },
+  {
+   "id": "search",
+   "sec": "power",
+   "group": null,
+   "cond": null,
+   "label": "Couper l'indexation de la recherche",
+   "desc": "Arrête l'indexation des fichiers en arrière-plan. La recherche de fichiers dans le menu Démarrer devient beaucoup plus lente.",
+   "risk": "adv",
+   "reco": false,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape \"Couper l'indexation\"\nStop-Svc 'WSearch'"
+  },
+  {
+   "id": "gamemode",
+   "sec": "game",
+   "group": null,
+   "cond": null,
+   "label": "Mode Jeu",
+   "desc": "Windows met en pause les mises à jour et les tâches de fond quand un jeu est lancé.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Mode Jeu'\nSet-Reg 'HKCU:\\Software\\Microsoft\\GameBar' 'AutoGameModeEnabled' 1\nSet-Reg 'HKCU:\\Software\\Microsoft\\GameBar' 'AllowAutoGameMode' 1\nOk 'Mode Jeu activé.'"
+  },
+  {
+   "id": "hags",
+   "sec": "game",
+   "group": null,
+   "cond": null,
+   "label": "Planification GPU accélérée",
+   "desc": "La carte graphique gère elle-même sa file d'images. Moins de latence, et nécessaire pour la génération d'images DLSS et FSR.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Planification GPU accélérée'\nSet-Reg 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers' 'HwSchMode' 2\nOk 'Activée (effective après redémarrage).'"
+  },
+  {
+   "id": "gamedvr",
+   "sec": "game",
+   "group": null,
+   "cond": null,
+   "label": "Couper l'enregistrement auto de la Game Bar",
+   "desc": "La Game Bar peut enregistrer tes parties en continu et prendre l'encodeur de la carte graphique à ton logiciel de stream. La Game Bar reste utilisable.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape \"Couper l'enregistrement de la Game Bar\"\nSet-Reg 'HKCU:\\System\\GameConfigStore' 'GameDVR_Enabled' 0\nSet-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR' 'AppCaptureEnabled' 0\nSet-Reg 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR' 'AllowGameDVR' 0\nOk 'Enregistrement en arrière-plan coupé.'"
+  },
+  {
+   "id": "mmcss",
+   "sec": "game",
+   "group": null,
+   "cond": null,
+   "label": "Priorité processeur et GPU aux jeux",
+   "desc": "Les jeux passent devant les tâches de fond dans le planificateur multimédia de Windows. Il garde 10 % pour le stream et Discord.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Priorité aux jeux'\n$mm = 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile'\nSet-Reg $mm 'SystemResponsiveness' 10\n$g = \"$mm\\Tasks\\Games\"\nSet-Reg $g 'GPU Priority' 8\nSet-Reg $g 'Priority' 6\nSet-Reg $g 'Scheduling Category' 'High' 'String'\nSet-Reg $g 'SFIO Priority' 'High' 'String'\nOk 'Priorités réglées.'"
+  },
+  {
+   "id": "mouse",
+   "sec": "game",
+   "group": null,
+   "cond": null,
+   "label": "Désactiver l'accélération de la souris",
+   "desc": "La visée dépend seulement de la distance parcourue par ta souris, pas de sa vitesse. Il faut parfois quelques parties pour s'habituer.",
+   "risk": "warn",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape \"Désactiver l'accélération souris\"\nSet-Reg 'HKCU:\\Control Panel\\Mouse' 'MouseSpeed' '0' 'String'\nSet-Reg 'HKCU:\\Control Panel\\Mouse' 'MouseThreshold1' '0' 'String'\nSet-Reg 'HKCU:\\Control Panel\\Mouse' 'MouseThreshold2' '0' 'String'\nOk 'Accélération désactivée (effective après reconnexion).'"
+  },
+  {
+   "id": "ducking",
+   "sec": "game",
+   "group": null,
+   "cond": null,
+   "label": "Pas de baisse automatique du son",
+   "desc": "Quand un appel Discord démarre, Windows peut baisser de 80 % le son des autres applis : ton jeu et ton stream deviennent presque muets. Ce réglage l'en empêche.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Pas de baisse automatique du son'\nSet-Reg 'HKCU:\\Software\\Microsoft\\Multimedia\\Audio' 'UserDuckingPreference' 3\nOk 'Windows ne baisse plus le son tout seul.'"
+  },
+  {
+   "id": "swapeffect",
+   "sec": "game",
+   "group": null,
+   "cond": "win11",
+   "label": "Optimisations pour les jeux en fenêtre",
+   "desc": "Réglage de Windows 11 : les jeux en plein écran fenêtré passent au même mode d'affichage rapide que le vrai plein écran. Moins de latence, et G-Sync ou FreeSync fonctionnent.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Optimisations pour les jeux en fenêtre'\n$k = 'HKCU:\\Software\\Microsoft\\DirectX\\UserGpuPreferences'\n$v = [string](Lire $k 'DirectXUserGlobalSettings')\n$parts = @($v -split ';' | Where-Object { $_ -and $_ -notmatch '^SwapEffectUpgradeEnable=' })\n$parts += 'SwapEffectUpgradeEnable=1'\nSet-Reg $k 'DirectXUserGlobalSettings' (($parts -join ';') + ';') 'String'\nOk 'Activées.'"
+  },
+  {
+   "id": "netthrottle",
+   "sec": "net",
+   "group": null,
+   "cond": null,
+   "label": "Supprimer la limitation réseau en jeu",
+   "desc": "Windows bride le réseau quand un son ou une vidéo joue. Ça peut gêner l'envoi du stream pendant la partie.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Limitation réseau'\nSet-Reg 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile' 'NetworkThrottlingIndex' -1\nOk 'Limitation supprimée.'"
+  },
+  {
+   "id": "nicpower",
+   "sec": "net",
+   "group": null,
+   "cond": null,
+   "label": "Empêcher la mise en veille de la carte réseau",
+   "desc": "Évite les micro-coupures de connexion pendant une partie ou un live.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Carte réseau toujours active'\nGet-NetAdapter -Physical -ErrorAction SilentlyContinue | ForEach-Object {\n  $n = $_.Name\n  try { Disable-NetAdapterPowerManagement -Name $n -NoRestart -ErrorAction Stop; Ok ('Carte réseau : ' + $n) } catch { Info ('Non pris en charge : ' + $n) }\n}"
+  },
+  {
+   "id": "dop2p",
+   "sec": "net",
+   "group": null,
+   "cond": null,
+   "label": "Couper le partage P2P des mises à jour",
+   "desc": "Windows peut envoyer des morceaux de mises à jour à d'autres PC via ta connexion, en prenant de l'upload.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Partage P2P des mises à jour'\nSet-Reg 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization' 'DODownloadMode' 0\nOk 'Partage coupé (les mises à jour arrivent toujours de Microsoft).'"
+  },
+  {
+   "id": "dns",
+   "sec": "net",
+   "group": null,
+   "cond": null,
+   "label": "Vider le cache DNS",
+   "desc": "Rafraîchit les adresses des serveurs. Sans risque.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Cache DNS'\nClear-DnsClientCache\nOk 'Cache vidé.'"
+  },
+  {
+   "id": "telemetry",
+   "sec": "light",
+   "group": null,
+   "cond": null,
+   "label": "Réduire la télémétrie",
+   "desc": "Coupe le service qui envoie des données d'utilisation à Microsoft en fond.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Télémétrie'\nSet-Reg 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection' 'AllowTelemetry' 0\nStop-Svc 'DiagTrack'\nStop-Svc 'dmwappushservice'"
+  },
+  {
+   "id": "ads",
+   "sec": "light",
+   "group": null,
+   "cond": null,
+   "label": "Couper les pubs et applis suggérées",
+   "desc": "Plus de suggestions dans le menu Démarrer, ni d'applis installées toutes seules par Windows.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Pubs et suggestions'\n$cdm = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager'\nforeach ($n in @('SilentInstalledAppsEnabled','SystemPaneSuggestionsEnabled','SoftLandingEnabled','SubscribedContent-338388Enabled','SubscribedContent-338389Enabled','SubscribedContent-353694Enabled','SubscribedContent-353696Enabled')) { Set-Reg $cdm $n 0 }\nSet-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo' 'Enabled' 0\nOk 'Pubs coupées.'"
+  },
+  {
+   "id": "copilot",
+   "sec": "light",
+   "group": null,
+   "cond": null,
+   "label": "Désactiver Copilot, Recall et les Widgets",
+   "desc": "Trois fonctions de Windows qui tournent en fond et dont un PC de jeu n'a pas besoin. La météo de la barre des tâches disparaît aussi.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Copilot, Recall et Widgets'\nSet-Reg 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot' 'TurnOffWindowsCopilot' 1\nSet-Reg 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot' 'TurnOffWindowsCopilot' 1\nSet-Reg 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI' 'DisableAIDataAnalysis' 1\nSet-Reg 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh' 'AllowNewsAndInterests' 0\nOk 'Désactivés.'"
+  },
+  {
+   "id": "wu-win",
+   "sec": "maj",
+   "group": null,
+   "cond": null,
+   "label": "Installer les mises à jour de Windows",
+   "desc": "Les correctifs de sécurité et de qualité de Windows Update, téléchargés et installés d'un coup. Ça peut prendre du temps et Windows demandera souvent de redémarrer.",
+   "risk": "warn",
+   "reco": false,
+   "max": true,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Mises à jour de Windows (patiente, ça peut être long)'\nMajWindows 'Software'"
+  },
+  {
+   "id": "wu-drv",
+   "sec": "maj",
+   "group": null,
+   "cond": null,
+   "label": "Installer les pilotes proposés par Windows Update",
+   "desc": "Les pilotes validés par Microsoft pour ton matériel : chipset, son, réseau, Bluetooth… Windows ne propose que des versions plus récentes que celles installées.",
+   "risk": "warn",
+   "reco": false,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Pilotes de Windows Update (patiente)'\nMajWindows 'Driver'"
+  },
+  {
+   "id": "winget-all",
+   "sec": "maj",
+   "group": null,
+   "cond": "winget",
+   "label": "Mettre à jour tous tes programmes",
+   "desc": "Avec winget, l'outil de Windows : Discord, 7-Zip, VLC, Chrome… se mettent à jour d'un coup, sans pubs. Les launchers de jeux (Epic, Steam, EA, Ubisoft, Battle.net, Riot) et Edge ne sont jamais touchés : ils se mettent à jour tout seuls. Certains programmes se ferment pendant leur mise à jour. Peut prendre plusieurs minutes.",
+   "risk": "warn",
+   "reco": false,
+   "max": true,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Mise à jour des programmes (patiente)'\nMajTousLogiciels"
+  },
+  {
+   "id": "bios-reboot",
+   "sec": "bios",
+   "group": null,
+   "cond": "uefi",
+   "label": "Redémarrer directement dans le BIOS à la fin",
+   "desc": "Plus besoin de taper sur Suppr ou F2 au bon moment : à la fin, le PC redémarre tout seul dans le BIOS, avec ta liste BIOS-a-faire.txt à côté.",
+   "risk": "safe",
+   "reco": false,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Redémarrage dans le BIOS'\n$VersBios = $true\nOk 'Le PC te proposera de redémarrer dans le BIOS à la fin.'"
+  },
+  {
+   "id": "obs-admin",
+   "sec": "obs",
+   "group": null,
+   "cond": null,
+   "label": "Lancer OBS en administrateur",
+   "desc": "La correction officielle d'OBS quand le stream lag alors que le jeu tourne bien : en administrateur, OBS passe devant le jeu pour la carte graphique. Windows demandera une confirmation à chaque ouverture d'OBS.",
+   "risk": "warn",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'OBS en administrateur'\nOptimiserObs @('admin')"
+  },
+  {
+   "id": "obs-prio",
+   "sec": "obs",
+   "group": null,
+   "cond": null,
+   "label": "OBS prioritaire sur le processeur",
+   "desc": "OBS passe devant les programmes de fond (navigateur, launchers) quand le processeur est chargé, sans gêner le jeu.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'OBS prioritaire'\nOptimiserObs @('prio')"
+  },
+  {
+   "id": "obs-eco",
+   "sec": "obs",
+   "group": null,
+   "cond": null,
+   "label": "Pas de mode économie d'énergie pour OBS",
+   "desc": "Windows 11 ralentit les applis réduites dans la barre des tâches. OBS réduit pendant que tu joues ne doit pas être bridé.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape \"OBS sans mode économie d'énergie\"\nOptimiserObs @('eco')"
+  },
+  {
+   "id": "obs-gpu",
+   "sec": "obs",
+   "group": null,
+   "cond": null,
+   "label": "OBS sur la carte graphique la plus puissante",
+   "desc": "OBS tourne sur la même carte graphique que tes jeux, ce qu'il faut pour la Capture de jeu.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'OBS sur la carte graphique puissante'\nOptimiserObs @('gpu')"
+  },
+  {
+   "id": "obs-encoder",
+   "sec": "obs",
+   "group": null,
+   "cond": null,
+   "label": "Encodage par la carte graphique (NVENC, AMD, Intel)",
+   "desc": "x264 encode avec le processeur, qui sert déjà au jeu : c'est la première cause de lag en stream. La carte graphique a une puce dédiée à l'encodage qui ne coûte presque aucun FPS. Profils en mode Simple seulement.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'OBS : encodage par la carte graphique'\nObsEncodeur"
+  },
+  {
+   "id": "obs-net",
+   "sec": "obs",
+   "group": null,
+   "cond": null,
+   "label": "Débit dynamique",
+   "desc": "Si ta connexion faiblit, OBS baisse le débit quelques secondes au lieu de perdre des images : le stream ne freeze pas.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'OBS : débit dynamique'\nObsIni 'Output' 'DynamicBitrate' 'true'"
+  },
+  {
+   "id": "tt-prio",
+   "sec": "tiktok",
+   "group": null,
+   "cond": null,
+   "label": "TikTok LIVE Studio prioritaire sur le processeur",
+   "desc": "Le live passe devant les programmes de fond quand le processeur est chargé, sans gêner le jeu.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'TikTok LIVE Studio prioritaire'\nOptimiserTikTok @('prio')"
+  },
+  {
+   "id": "tt-eco",
+   "sec": "tiktok",
+   "group": null,
+   "cond": null,
+   "label": "Pas de mode économie d'énergie pour TikTok LIVE Studio",
+   "desc": "Windows 11 ralentit les applis réduites dans la barre des tâches : le live ne doit pas être bridé pendant que tu joues.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape \"TikTok LIVE Studio sans mode économie d'énergie\"\nOptimiserTikTok @('eco')"
+  },
+  {
+   "id": "tt-gpu",
+   "sec": "tiktok",
+   "group": null,
+   "cond": null,
+   "label": "TikTok LIVE Studio sur la carte graphique la plus puissante",
+   "desc": "Le live tourne sur la même carte graphique que tes jeux : capture plus fluide.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'TikTok LIVE Studio sur la carte graphique puissante'\nOptimiserTikTok @('gpu')"
+  },
+  {
+   "id": "tt-admin",
+   "sec": "tiktok",
+   "group": null,
+   "cond": null,
+   "label": "Lancer TikTok LIVE Studio en administrateur",
+   "desc": "Utile seulement si TikTok LIVE Studio n'arrive pas à capturer un jeu. Windows demandera une confirmation à chaque ouverture.",
+   "risk": "warn",
+   "reco": false,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'TikTok LIVE Studio en administrateur'\nOptimiserTikTok @('admin')"
+  },
+  {
+   "id": "tt-cache",
+   "sec": "tiktok",
+   "group": null,
+   "cond": null,
+   "label": "Vider le cache de TikTok LIVE Studio",
+   "desc": "Utile si l'appli rame ou s'affiche mal après une mise à jour. Tu restes connecté.",
+   "risk": "safe",
+   "reco": false,
+   "max": true,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Cache de TikTok LIVE Studio'\nTikTokCache"
+  },
+  {
+   "id": "ds-prio",
+   "sec": "dual",
+   "group": null,
+   "cond": null,
+   "label": "OBS et TikTok LIVE Studio prioritaires",
+   "desc": "Les deux logiciels de stream passent devant les programmes de fond quand le processeur est chargé.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'OBS et TikTok LIVE Studio prioritaires'\nOptimiserObs @('prio')\nOptimiserTikTok @('prio')"
+  },
+  {
+   "id": "ds-eco",
+   "sec": "dual",
+   "group": null,
+   "cond": null,
+   "label": "Pas de mode économie d'énergie pour les deux",
+   "desc": "Aucun des deux streams n'est ralenti quand sa fenêtre est réduite.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape \"Les deux sans mode économie d'énergie\"\nOptimiserObs @('eco')\nOptimiserTikTok @('eco')"
+  },
+  {
+   "id": "ds-gpu",
+   "sec": "dual",
+   "group": null,
+   "cond": null,
+   "label": "Les deux sur la carte graphique la plus puissante",
+   "desc": "OBS, TikTok LIVE Studio et le jeu sur la même carte graphique : pas d'images copiées d'une carte à l'autre.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Les deux sur la carte graphique puissante'\nOptimiserObs @('gpu')\nOptimiserTikTok @('gpu')"
+  },
+  {
+   "id": "ds-admin",
+   "sec": "dual",
+   "group": null,
+   "cond": null,
+   "label": "OBS en administrateur",
+   "desc": "Avec deux streams, la carte graphique est encore plus chargée : en administrateur, OBS passe devant le jeu pour la carte graphique. Confirmation de Windows à chaque ouverture d'OBS.",
+   "risk": "warn",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'OBS en administrateur'\nOptimiserObs @('admin')"
+  },
+  {
+   "id": "ds-encoder",
+   "sec": "dual",
+   "group": null,
+   "cond": null,
+   "label": "OBS encodé par la carte graphique",
+   "desc": "Le processeur reste libre pour le jeu et pour TikTok LIVE Studio. Profils OBS en mode Simple seulement.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'OBS : encodage par la carte graphique'\nObsEncodeur"
+  },
+  {
+   "id": "ds-net",
+   "sec": "dual",
+   "group": null,
+   "cond": null,
+   "label": "Débit dynamique dans OBS",
+   "desc": "Les deux streams se partagent ton upload : si la connexion sature, OBS baisse son débit au lieu de faire freezer les deux lives.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'OBS : débit dynamique'\nObsIni 'Output' 'DynamicBitrate' 'true'"
+  },
+  {
+   "id": "clean-browsers",
+   "sec": "clean",
+   "group": null,
+   "cond": null,
+   "label": "Cache des navigateurs (Chrome, Edge, Brave, Opera, Firefox)",
+   "desc": "Seulement le cache : tu restes connecté partout, mots de passe, favoris et historique sont gardés. Un navigateur ouvert est ignoré.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Cache des navigateurs'\nViderCaches 'nav'"
+  },
+  {
+   "id": "clean-apps",
+   "sec": "clean",
+   "group": null,
+   "cond": null,
+   "label": "Cache de Discord, Spotify, Steam, Epic et Teams",
+   "desc": "Images, vidéos et pages gardées en cache par ces applis. Tu restes connecté ; Spotify retélécharge les titres que tu écoutes. Une appli ouverte est ignorée.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Cache des applis'\nViderCaches 'apps'"
+  },
+  {
+   "id": "clean-wincache",
+   "sec": "clean",
+   "group": null,
+   "cond": null,
+   "label": "Fichiers inutiles de Windows",
+   "desc": "Miniatures, rapports d'erreur, vidages mémoire après plantage, journaux de mise à jour, anciennes versions de pilotes et fichiers d'installation temporaires, avec l'outil de nettoyage de Windows.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Fichiers inutiles de Windows (patiente)'\nNettoyageWindows @('Thumbnail Cache', 'Windows Error Reporting Files', 'System error memory dump files', 'System error minidump files', 'Delivery Optimization Files', 'Windows Upgrade Log Files', 'Setup Log Files', 'Old ChkDsk Files', 'Temporary Setup Files', 'Downloaded Program Files', 'Device Driver Packages')"
+  },
+  {
+   "id": "clean-winold",
+   "sec": "clean",
+   "group": null,
+   "cond": "winold",
+   "label": "Supprimer l'ancienne installation de Windows (Windows.old)",
+   "desc": "Un dossier Windows.old reste après une grosse mise à jour : souvent 10 à 30 Go. Une fois supprimé, tu ne pourras plus revenir à la version précédente de Windows.",
+   "risk": "warn",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape \"Ancienne installation de Windows (patiente)\"\nNettoyageWindows @('Previous Installations')"
+  },
+  {
+   "id": "disk-opt",
+   "sec": "clean",
+   "group": null,
+   "cond": null,
+   "label": "Optimiser les disques (TRIM des SSD, défragmentation des disques durs)",
+   "desc": "Windows choisit tout seul la bonne méthode pour chaque disque. Peut prendre quelques minutes sur un disque dur.",
+   "risk": "safe",
+   "reco": false,
+   "max": true,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Optimisation des disques'\nforeach ($v in @(Get-Volume | Where-Object { $_.DriveLetter -and $_.DriveType -eq 'Fixed' -and $_.FileSystemType -eq 'NTFS' })) {\n  $lettre = $v.DriveLetter\n  try { Optimize-Volume -DriveLetter $lettre -ErrorAction Stop; Ok ('Disque ' + $lettre + ': optimisé.') } catch { Info ('Disque ' + $lettre + ': ' + $_.Exception.Message) }\n}"
+  },
+  {
+   "id": "temp",
+   "sec": "clean",
+   "group": null,
+   "cond": null,
+   "label": "Fichiers temporaires",
+   "desc": "Vide les dossiers Temp de Windows et de ton compte.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Fichiers temporaires'\nforeach ($d in @($env:TEMP, (Join-Path $env:SystemRoot 'Temp'))) { Get-ChildItem -Path $d -Force -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue }\nOk 'Nettoyés.'"
+  },
+  {
+   "id": "wucache",
+   "sec": "clean",
+   "group": null,
+   "cond": null,
+   "label": "Cache de Windows Update",
+   "desc": "Supprime les fichiers de mises à jour déjà installées. Windows retélécharge seulement ce dont il a besoin.",
+   "risk": "safe",
+   "reco": false,
+   "max": true,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Cache de Windows Update'\nStop-Service -Name wuauserv, bits -Force -ErrorAction SilentlyContinue\nGet-ChildItem -Path (Join-Path $env:SystemRoot 'SoftwareDistribution\\Download') -Force -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue\nStart-Service -Name wuauserv, bits -ErrorAction SilentlyContinue\nOk 'Cache vidé.'"
+  },
+  {
+   "id": "shader",
+   "sec": "clean",
+   "group": null,
+   "cond": null,
+   "label": "Cache des shaders (DirectX, NVIDIA, AMD)",
+   "desc": "Utile après une mise à jour de pilote, ou si un jeu saccade bizarrement. Les premières parties de chaque jeu saccadent le temps que le cache se refasse.",
+   "risk": "warn",
+   "reco": false,
+   "max": true,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Cache des shaders'\nforeach ($d in @(\"$env:LOCALAPPDATA\\D3DSCache\", \"$env:LOCALAPPDATA\\NVIDIA\\DXCache\", \"$env:LOCALAPPDATA\\NVIDIA\\GLCache\", \"$env:LOCALAPPDATA\\AMD\\DxCache\")) { Get-ChildItem -Path $d -Force -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue }\nOk 'Caches vidés.'"
+  },
+  {
+   "id": "recycle",
+   "sec": "clean",
+   "group": null,
+   "cond": null,
+   "label": "Vider la corbeille",
+   "desc": "Définitif : tout ce qui est dans la corbeille disparaît.",
+   "risk": "warn",
+   "reco": false,
+   "max": false,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Corbeille'\nClear-RecycleBin -Force -ErrorAction SilentlyContinue\nOk 'Corbeille vidée.'"
+  },
+  {
+   "id": "dism",
+   "sec": "clean",
+   "group": null,
+   "cond": null,
+   "label": "Nettoyage des composants Windows",
+   "desc": "Supprime les anciennes versions de fichiers système remplacées par les mises à jour. Long : 10 à 20 minutes.",
+   "risk": "safe",
+   "reco": false,
+   "max": true,
+   "locked": false,
+   "pk": null,
+   "code": "Etape 'Nettoyage des composants Windows (patiente)'\nDism.exe /Online /Cleanup-Image /StartComponentCleanup\nOk 'Terminé.'"
+  }
+ ],
+ "store": [
+  {
+   "id": "st-clipchamp",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Clipchamp",
+   "desc": "Montage vidéo Microsoft.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Clipchamp.Clipchamp"
+   ],
+   "code": "Etape 'Retirer Clipchamp'\nRetirerAppx 'Clipchamp.Clipchamp'"
+  },
+  {
+   "id": "st-news",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Actualités",
+   "desc": "Fil d'infos Microsoft Start.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.BingNews"
+   ],
+   "code": "Etape 'Retirer Actualités'\nRetirerAppx 'Microsoft.BingNews'"
+  },
+  {
+   "id": "st-weather",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Météo",
+   "desc": "Appli météo MSN.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.BingWeather"
+   ],
+   "code": "Etape 'Retirer Météo'\nRetirerAppx 'Microsoft.BingWeather'"
+  },
+  {
+   "id": "st-solitaire",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Solitaire Collection",
+   "desc": "Jeux de cartes avec pubs.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.MicrosoftSolitaireCollection"
+   ],
+   "code": "Etape 'Retirer Solitaire Collection'\nRetirerAppx 'Microsoft.MicrosoftSolitaireCollection'"
+  },
+  {
+   "id": "st-tips",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Astuces et Obtenir de l'aide",
+   "desc": "Aide de Windows et premiers pas.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.Getstarted",
+    "Microsoft.GetHelp"
+   ],
+   "code": "Etape 'Retirer Astuces et Obtenir de l''aide'\nRetirerAppx 'Microsoft.Getstarted'\nRetirerAppx 'Microsoft.GetHelp'"
+  },
+  {
+   "id": "st-feedback",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Hub de commentaires",
+   "desc": "Envoi de retours à Microsoft.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.WindowsFeedbackHub"
+   ],
+   "code": "Etape 'Retirer Hub de commentaires'\nRetirerAppx 'Microsoft.WindowsFeedbackHub'"
+  },
+  {
+   "id": "st-office",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Microsoft 365 (Commencer)",
+   "desc": "Le lanceur qui pousse l'abonnement Office.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.MicrosoftOfficeHub"
+   ],
+   "code": "Etape 'Retirer Microsoft 365 (Commencer)'\nRetirerAppx 'Microsoft.MicrosoftOfficeHub'"
+  },
+  {
+   "id": "st-teams",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Teams personnel",
+   "desc": "Messagerie Microsoft, Discord fait pareil.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "MSTeams",
+    "MicrosoftTeams"
+   ],
+   "code": "Etape 'Retirer Teams personnel'\nRetirerAppx 'MSTeams'\nRetirerAppx 'MicrosoftTeams'"
+  },
+  {
+   "id": "st-copilot",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Appli Copilot",
+   "desc": "L'assistant de Microsoft.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.Copilot"
+   ],
+   "code": "Etape 'Retirer Appli Copilot'\nRetirerAppx 'Microsoft.Copilot'"
+  },
+  {
+   "id": "st-automate",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Power Automate",
+   "desc": "Automatisation de bureau.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.PowerAutomateDesktop"
+   ],
+   "code": "Etape 'Retirer Power Automate'\nRetirerAppx 'Microsoft.PowerAutomateDesktop'"
+  },
+  {
+   "id": "st-maps",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Cartes et Contacts",
+   "desc": "Anciennes applis Windows.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.WindowsMaps",
+    "Microsoft.People"
+   ],
+   "code": "Etape 'Retirer Cartes et Contacts'\nRetirerAppx 'Microsoft.WindowsMaps'\nRetirerAppx 'Microsoft.People'"
+  },
+  {
+   "id": "st-family",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Microsoft Family",
+   "desc": "Contrôle parental en ligne.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "MicrosoftCorporationII.MicrosoftFamily"
+   ],
+   "code": "Etape 'Retirer Microsoft Family'\nRetirerAppx 'MicrosoftCorporationII.MicrosoftFamily'"
+  },
+  {
+   "id": "st-quickassist",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Assistance rapide",
+   "desc": "Prise en main à distance, l'outil préféré des arnaques au faux support.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "MicrosoftCorporationII.QuickAssist"
+   ],
+   "code": "Etape 'Retirer Assistance rapide'\nRetirerAppx 'MicrosoftCorporationII.QuickAssist'"
+  },
+  {
+   "id": "st-bingsearch",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Recherche Bing",
+   "desc": "Raccourci de recherche web Microsoft.",
+   "risk": "safe",
+   "reco": true,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.BingSearch"
+   ],
+   "code": "Etape 'Retirer Recherche Bing'\nRetirerAppx 'Microsoft.BingSearch'"
+  },
+  {
+   "id": "st-todo",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "To Do",
+   "desc": "Listes de tâches Microsoft.",
+   "risk": "warn",
+   "reco": false,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.Todos"
+   ],
+   "code": "Etape 'Retirer To Do'\nRetirerAppx 'Microsoft.Todos'"
+  },
+  {
+   "id": "st-outlook",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Outlook (nouveau) et Courrier",
+   "desc": "Garde-le si tu lis tes mails avec.",
+   "risk": "warn",
+   "reco": false,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.OutlookForWindows",
+    "microsoft.windowscommunicationsapps"
+   ],
+   "code": "Etape 'Retirer Outlook (nouveau) et Courrier'\nRetirerAppx 'Microsoft.OutlookForWindows'\nRetirerAppx 'microsoft.windowscommunicationsapps'"
+  },
+  {
+   "id": "st-xbox",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Appli Xbox",
+   "desc": "Nécessaire pour le Game Pass PC.",
+   "risk": "adv",
+   "reco": false,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.GamingApp"
+   ],
+   "code": "Etape 'Retirer Appli Xbox'\nRetirerAppx 'Microsoft.GamingApp'"
+  },
+  {
+   "id": "st-gamebar",
+   "sec": "store",
+   "group": null,
+   "cond": null,
+   "label": "Xbox Game Bar",
+   "desc": "Overlay Win+G, sert à certains jeux et contrôles audio.",
+   "risk": "adv",
+   "reco": false,
+   "max": false,
+   "locked": false,
+   "pk": [
+    "Microsoft.XboxGamingOverlay"
+   ],
+   "code": "Etape 'Retirer Xbox Game Bar'\nRetirerAppx 'Microsoft.XboxGamingOverlay'"
+  }
+ ],
+ "progDb": [
+  {
+   "re": "kms[ ._-]?(auto|pico|tools?|net|spico)|\\bkms\\b|activat(or|eur)|\\bcrack(ed|s)?\\b|keygen|\\bhack(s|ed|er)?\\b|pro[ ._-]?unlocker|\\bcheat(s|er)?\\b(?![ ._-]?engine)|anyps5",
+   "cat": "risk",
+   "why": "Crack, activateur ou outil de triche. Ce genre de programme cache très souvent un cheval de Troie : désinstalle-le, puis lance l'analyse antivirus complète."
+  },
+  {
+   "re": "driver ?booster|driver ?easy|driver ?genius|driverpack|driver ?reviver|driver ?support|driver ?max",
+   "cat": "bad",
+   "why": "Logiciel de mise à jour de pilotes douteux. Prends tes pilotes chez NVIDIA, AMD ou Intel directement."
+  },
+  {
+   "re": "advanced ?systemcare|iobit|wise ?care|ccleaner|glary|pc ?accelerate|restoro|reimage|segurazo|winoptimizer|razer ?cortex|tuneup|avast ?cleanup|cleanmaster|(pc|computer) ?(speed|optimizer|cleaner|booster)",
+   "cat": "bad",
+   "why": "Faux optimiseur : il tourne en fond et n'accélère rien que Windows ne fasse déjà."
+  },
+  {
+   "re": "webadvisor|safe ?web|secure ?browser|web ?companion|adaware|onelaunch|wave ?browser|webdiscover|^shift$|shift browser|hola|pc ?app ?store|baidu|bytefence|mystart|search ?protect",
+   "cat": "bad",
+   "why": "Logiciel publicitaire ou navigateur installé en douce par d'autres installeurs."
+  },
+  {
+   "re": "cheat ?engine",
+   "cat": "opt",
+   "why": "Outil de modification de jeux. Son installeur ajoute souvent des logiciels publicitaires : vérifie qu'il n'en a pas laissé."
+  },
+  {
+   "re": "^medal",
+   "cat": "opt",
+   "why": "Enregistre tes parties en continu pour les clips et prend l'encodeur vidéo de la carte graphique à ton stream."
+  },
+  {
+   "re": "overwolf",
+   "cat": "opt",
+   "why": "Couche d'overlays qui s'injecte dans les jeux. Lourd et souvent source de saccades."
+  },
+  {
+   "re": "curseforge",
+   "cat": "opt",
+   "why": "Gestionnaire de mods. À garder si tu installes des mods."
+  },
+  {
+   "re": "geforce ?experience",
+   "cat": "opt",
+   "why": "Remplacé par l'app NVIDIA, plus légère."
+  },
+  {
+   "re": "armoury ?crate|aura ?(sync|creator)|myasus|msi ?center|dragon ?center|mystic ?light|nzxt ?cam|icue|razer ?synapse|steelseries ?gg|lghub|g ?hub|signalrgb|openrgb",
+   "cat": "opt",
+   "why": "Logiciel constructeur pour le RGB ou les périphériques. Lourd en fond, mais garde-le si tu règles ta souris, ton clavier ou tes LED avec."
+  },
+  {
+   "re": "mcafee|norton|avast|\\bavg\\b|kaspersky|bitdefender|totalav|webroot|eset|panda ?(dome|free)|malwarebytes",
+   "cat": "opt",
+   "why": "Antivirus tiers. Windows Defender suffit pour la plupart des gens ; en tout cas, n'en garde qu'un seul."
+  },
+  {
+   "re": "onedrive|dropbox|google ?drive|icloud|mega ?sync",
+   "cat": "opt",
+   "why": "Synchronisation cloud qui tourne en fond. Vérifie que tes fichiers sont bien aussi sur le PC avant de supprimer."
+  },
+  {
+   "re": "^java|java\\(tm\\)|java ?auto ?updater",
+   "cat": "opt",
+   "why": "Java d'Oracle. Lance un programme de mise à jour au démarrage. Garde-le si un jeu ou un programme en a besoin (Minecraft Java l'inclut déjà)."
+  },
+  {
+   "re": "adobe (creative cloud|genuine|acrobat update)|adobe ?refresh",
+   "cat": "opt",
+   "why": "Services Adobe qui tournent en permanence en fond."
+  },
+  {
+   "re": "teamviewer|anydesk|rustdesk|supremo|ultraviewer|ammyy",
+   "cat": "opt",
+   "why": "Prise en main à distance. Supprime-le si tu ne t'en sers pas : les arnaqueurs au faux support l'utilisent."
+  },
+  {
+   "re": "epic games launcher|ea app|origin$|ubisoft connect|battle\\.net|rockstar games launcher|gog galaxy|amazon games",
+   "cat": "opt",
+   "why": "Launcher de jeux. Garde-le si tu as des jeux dessus."
+  },
+  {
+   "re": "skype|microsoft teams|zoom( workplace)?$",
+   "cat": "opt",
+   "why": "Messagerie ou visio : garde-la si tu t'en sers."
+  },
+  {
+   "re": "eye ?saver|f\\.lux",
+   "cat": "opt",
+   "why": "Filtre de lumière bleue. Windows a déjà l'Éclairage nocturne intégré."
+  },
+  {
+   "re": "sandboxie",
+   "cat": "opt",
+   "why": "Lance des programmes dans une bulle isolée. Pratique pour tester un fichier douteux."
+  },
+  {
+   "re": "streamlabs",
+   "cat": "opt",
+   "why": "Logiciel de stream. Garde-le si c'est celui que tu utilises."
+  },
+  {
+   "re": "bonjour|apple software update",
+   "cat": "opt",
+   "why": "Service Apple installé avec iTunes ou d'autres logiciels, rarement utile seul."
+  },
+  {
+   "re": "wemod",
+   "cat": "opt",
+   "why": "Trainer de jeux. Il tourne en fond et s'injecte dans les jeux."
+  }
+ ],
+ "hideRx": "visual c\\+\\+|\\.net|windows (sdk|software development|app runtime|desktop runtime|driver package)|webview2|directx|microsoft edge|microsoft update health|windows pc health|update for windows|nvidia (graphics driver|physx|hd audio|usbc|frameview|app|broadcast)|amd (chipset|software|ryzen|install manager|settings|link)|realtek|intel\\(r\\)|intel |chipset|driver$|redistributable|runtime|vulkan|openal|easyanticheat|easy anti-cheat|battleye|vanguard|ricochet|steamworks|microsoft gameinput|windows subsystem",
+ "startupOff": "java|updat|medal|epic|spotify|ubisoft|ea ?app|origin|battle\\.?net|riot|overwolf|curseforge|onedrive|teams|skype|adobe|microsoftedgeautolaunch|opera|ccleaner|iobit|booster|cortex|steam|cisco|zoom|dropbox|googledrive|itunes|wemod|eye ?saver",
+ "startupKeep": "securityhealth|windows ?defender|realtek|rtk|nvidia|nvbackend|amd|radeon|intel|igfx|synaptics|elan|waves|nahimic|logi|razer|corsair|icue|steelseries|stream ?deck|elgato|goxlr|discord|tailscale|vpn",
+ "header": "[Console]::OutputEncoding = [Text.Encoding]::UTF8\n& {\n$ErrorActionPreference = 'Continue'\n$ProgressPreference = 'SilentlyContinue'\n$estAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\nif (-not $estAdmin) { Write-Host 'Ouvre le Terminal en administrateur (clic droit sur Démarrer > Terminal (administrateur)) puis recolle le script.' -ForegroundColor Red; return }\nif ($PSVersionTable.PSEdition -eq 'Core') { Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue -ErrorAction SilentlyContinue }\n$journal = Join-Path ([Environment]::GetFolderPath('Desktop')) 'brawk-opti.log'\nStart-Transcript -Path $journal -Append | Out-Null\n$cache = @{}\nfunction Etape([string]$t) { Write-Host ''; Write-Host ('>> ' + $t) -ForegroundColor Magenta }\nfunction Ok([string]$t) { Write-Host ('   ' + $t) -ForegroundColor Green }\nfunction Info([string]$t) { Write-Host ('   ' + $t) -ForegroundColor DarkGray }\nfunction MajWindows([string]$Type, [string[]]$Ids = @()) {\n  try {\n    $ses = New-Object -ComObject Microsoft.Update.Session\n    $ses.ClientApplicationID = 'Brawk Opti'\n    Info 'Recherche sur Windows Update…'\n    $res = $ses.CreateUpdateSearcher().Search(\"IsInstalled=0 and IsHidden=0 and Type='\" + $Type + \"'\")\n    $liste = @()\n    foreach ($u in $res.Updates) {\n      if ($Ids.Count -gt 0 -and $Ids -notcontains $u.Identity.UpdateID) { continue }\n      if ($u.InstallationBehavior.CanRequestUserInput) { Info ('Ignorée (demande une action) : ' + $u.Title); continue }\n      if (-not $u.EulaAccepted) { try { $u.AcceptEula() } catch {} }\n      $liste += $u\n    }\n    if ($liste.Count -eq 0) { Ok 'Rien à installer : tout est à jour.'; return }\n    $n = 0\n    foreach ($u in $liste) {\n      $n++\n      Info ('[' + $n + '/' + $liste.Count + '] ' + $u.Title)\n      $col = New-Object -ComObject Microsoft.Update.UpdateColl\n      [void]$col.Add($u)\n      $dl = $ses.CreateUpdateDownloader(); $dl.Updates = $col\n      try { [void]$dl.Download() } catch {}\n      $ins = $ses.CreateUpdateInstaller(); $ins.Updates = $col\n      $code = 0\n      try { $rr = $ins.Install(); $code = $rr.ResultCode; if ($rr.RebootRequired) { $script:Redemarrer = $true } } catch { $code = 4 }\n      if ($code -eq 2 -or $code -eq 3) { Ok ('Installé : ' + $u.Title) } else { Info ('Échec : ' + $u.Title) }\n      if ($BrawkApp) { Write-Host ('@@UPD@@' + $u.Identity.UpdateID + '|' + $(if ($code -eq 2 -or $code -eq 3) { 'ok' } else { 'ko' })) }\n    }\n    if ($script:Redemarrer) { Info 'Redémarre le PC pour finir d''installer les mises à jour.' }\n  } catch { Info ('Windows Update ne répond pas : ' + $_.Exception.Message) }\n}\n# Launchers de jeux et navigateurs qui se mettent à jour tout seuls : winget les casse parfois\n# (ex. Epic Games Launcher désinstallé puis erreur 1603), donc on n'y touche jamais.\n$script:SansWinget = '^(EpicGames\\.|Valve\\.Steam|Blizzard\\.|ElectronicArts\\.|Ubisoft\\.|RiotGames\\.|Rockstar|GOG\\.|Amazon\\.Games|Microsoft\\.Edge|Microsoft\\.EdgeWebView2)'\nfunction Get-WingetMaj {\n  $raw = @(& winget upgrade --accept-source-agreements --disable-interactivity 2>$null)\n  $lines = @($raw | ForEach-Object { ([string]$_ -split '[\\r\\x08]')[-1] })\n  $sep = -1\n  for ($i = 0; $i -lt $lines.Count; $i++) { if ($lines[$i] -match '^\\s*-{10,}\\s*$') { $sep = $i; break } }\n  $out = @()\n  if ($sep -lt 1) { return $out }\n  $h = $lines[$sep - 1]; $starts = @(0)\n  for ($i = 1; $i -lt $h.Length; $i++) { if ($h[$i] -ne ' ' -and $h[$i - 1] -eq ' ') { $starts += $i } }\n  if ($starts.Count -lt 4) { return $out }\n  for ($i = $sep + 1; $i -lt $lines.Count; $i++) {\n    $l = $lines[$i]\n    if ($l.Trim() -eq '') { break }\n    if ($l.Length -le $starts[2]) { continue }\n    $nm = $l.Substring(0, [Math]::Min($starts[1], $l.Length)).Trim()\n    $id = $l.Substring($starts[1], [Math]::Min($starts[2], $l.Length) - $starts[1]).Trim()\n    if ($id -eq '' -or $id -match '\\s') { continue }\n    $out += [pscustomobject]@{ Id = $id; Nom = $nm }\n  }\n  return $out\n}\nfunction MajTousLogiciels {\n  if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Info \"winget n'est pas installé (installe « App Installer » depuis le Microsoft Store).\"; return }\n  $l = @(Get-WingetMaj)\n  $skip = @($l | Where-Object { $_.Id -match $script:SansWinget })\n  foreach ($a in $skip) { Info ('Ignoré : ' + $a.Nom + ' (se met à jour tout seul)') }\n  $todo = @($l | Where-Object { $_.Id -notmatch $script:SansWinget })\n  if ($todo.Count -eq 0) { Ok 'Tes programmes sont déjà à jour.'; return }\n  foreach ($a in $todo) { MajLogiciel $a.Id $a.Nom }\n  Ok 'Mises à jour terminées.'\n}\nfunction MajLogiciel([string]$Id, [string]$Nom) {\n  if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Info \"winget n'est pas installé.\"; return }\n  if ($Id -match $script:SansWinget) { Info ('Ignoré : ' + $Nom + ' (se met à jour tout seul)'); if ($BrawkApp) { Write-Host ('@@UPD@@' + $Id + '|ok') }; return }\n  Info ('Mise à jour : ' + $Nom)\n  winget upgrade --id $Id -e --silent --accept-source-agreements --accept-package-agreements --disable-interactivity | Out-Null\n  $ok = ($LASTEXITCODE -eq 0)\n  if ($ok) { Ok ('À jour : ' + $Nom) } else { Info ('Échec : ' + $Nom + ' (code ' + $LASTEXITCODE + ')') }\n  if ($BrawkApp) { Write-Host ('@@UPD@@' + $Id + '|' + $(if ($ok) { 'ok' } else { 'ko' })) }\n}\nfunction Set-Reg([string]$Path, [string]$Name, $Value, [string]$Type = 'DWord') {\n  if (-not (Test-Path $Path)) { New-Item -Path $Path -Force | Out-Null }\n  New-ItemProperty -Path $Path -Name $Name -Value $Value -PropertyType $Type -Force | Out-Null\n}\nfunction Stop-Svc([string]$Name) {\n  if (Get-Service -Name $Name -ErrorAction SilentlyContinue) {\n    Stop-Service -Name $Name -Force -ErrorAction SilentlyContinue\n    Set-Service -Name $Name -StartupType Disabled -ErrorAction SilentlyContinue\n    Ok ('Service coupé : ' + $Name)\n  } else { Info ('Service absent : ' + $Name) }\n}\nfunction Desinstaller([string]$Nom) {\n  $cles = @('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*')\n  $apps = @(Get-ItemProperty -Path $cles -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -and ([string]$_.DisplayName).Trim() -eq $Nom -and $_.UninstallString })\n  if ($apps.Count -eq 0) { Info ('Déjà absent : ' + $Nom); return }\n  foreach ($a in $apps) {\n    $cmd = if ($a.QuietUninstallString) { $a.QuietUninstallString } else { $a.UninstallString }\n    if ($cmd -match 'msiexec' -and $cmd -match '(\\{[0-9A-Fa-f-]+\\})') {\n      Start-Process -FilePath 'msiexec.exe' -ArgumentList ('/x ' + $Matches[1] + ' /qn /norestart') -Wait\n    } else {\n      Start-Process -FilePath 'cmd.exe' -ArgumentList ('/c \"' + $cmd + '\"') -Wait\n    }\n    Ok ('Désinstallation lancée : ' + $Nom)\n  }\n}\nfunction DesactiverDemarrage([string]$Source, [string]$Nom) {\n  $k = switch ($Source) {\n    'HKCU-Run' { 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run' }\n    'HKLM-Run' { 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run' }\n    'HKLM-Run32' { 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run32' }\n    'HKCU-Dossier' { 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\StartupFolder' }\n    'HKLM-Dossier' { 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\StartupFolder' }\n  }\n  if (-not $k) { return }\n  if (-not (Test-Path $k)) { New-Item -Path $k -Force | Out-Null }\n  New-ItemProperty -Path $k -Name $Nom -Value ([byte[]](3,0,0,0,0,0,0,0,0,0,0,0)) -PropertyType Binary -Force | Out-Null\n  Ok ('Ne se lance plus au démarrage : ' + $Nom)\n}\nfunction RetirerAppx([string]$Nom) {\n  if (-not $cache.ContainsKey('prov')) { $cache['prov'] = @(Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue) }\n  $p = @(Get-AppxPackage -AllUsers -Name $Nom -ErrorAction SilentlyContinue)\n  $prov = @($cache['prov'] | Where-Object { $_.DisplayName -eq $Nom })\n  if ($p.Count -eq 0 -and $prov.Count -eq 0) { Info ('Non trouvé : ' + $Nom); return }\n  foreach ($x in $p) { try { Remove-AppxPackage -Package $x.PackageFullName -AllUsers -ErrorAction Stop } catch { Info ('Échec : ' + $x.Name) } }\n  foreach ($x in $prov) { Remove-AppxProvisionedPackage -Online -PackageName $x.PackageName -ErrorAction SilentlyContinue | Out-Null }\n  Ok ('Retiré : ' + $Nom)\n}\nfunction Lire([string]$k, [string]$n) { try { (Get-Item -LiteralPath $k -ErrorAction Stop).GetValue($n) } catch { $null } }\nfunction IniVal([string]$t, [string]$s, [string]$k) {\n  if (-not $t) { return $null }\n  $m = [regex]::Match($t, '(?ms)^\\[' + [regex]::Escape($s) + '\\]\\s*$(.*?)(?=^\\[|\\z)')\n  if (-not $m.Success) { return $null }\n  $m2 = [regex]::Match($m.Groups[1].Value, '(?m)^' + [regex]::Escape($k) + '=(.*?)\\s*$')\n  if ($m2.Success) { $m2.Groups[1].Value } else { $null }\n}\nfunction TrouverExe([string]$Exe, [string]$Nom, [string]$Dossier) {\n  $res = @()\n  foreach ($p in @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and ([IO.Path]::GetFileName($_.Path) -match $Exe) })) { $res += $p.Path }\n  $dirs = @()\n  $cles = @('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*')\n  foreach ($a in @(Get-ItemProperty -Path $cles -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match $Nom })) {\n    if ($a.InstallLocation) { $dirs += ([string]$a.InstallLocation).Trim().Trim('\"') }\n    foreach ($v in @($a.DisplayIcon, $a.UninstallString)) { if ($v -and ([string]$v -match '^\"?([A-Za-z]:\\\\[^\",]+?\\.exe)')) { $dirs += (Split-Path $Matches[1] -Parent) } }\n  }\n  foreach ($racine in @($env:ProgramFiles, [Environment]::GetFolderPath('ProgramFilesX86'), (Join-Path $env:LOCALAPPDATA 'Programs'), $env:LOCALAPPDATA)) {\n    if ($racine -and (Test-Path -LiteralPath $racine)) { $dirs += @(Get-ChildItem -LiteralPath $racine -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $Dossier } | ForEach-Object { $_.FullName }) }\n  }\n  foreach ($d in @($dirs | Where-Object { $_ } | Sort-Object -Unique)) {\n    if (Test-Path -LiteralPath $d) { $res += @(Get-ChildItem -LiteralPath $d -Filter '*.exe' -Recurse -Depth 3 -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $Exe } | ForEach-Object { $_.FullName }) }\n  }\n  @($res | Where-Object { $_ } | Sort-Object -Unique)\n}\nfunction CheminsCache([string]$Type) {\n  $l = @()\n  $la = $env:LOCALAPPDATA\n  $ra = $env:APPDATA\n  if ($Type -eq 'nav') {\n    foreach ($b in @((Join-Path $la 'Google\\Chrome\\User Data'), (Join-Path $la 'Microsoft\\Edge\\User Data'), (Join-Path $la 'BraveSoftware\\Brave-Browser\\User Data'), (Join-Path $la 'Vivaldi\\User Data'))) {\n      foreach ($p in @(Get-ChildItem -LiteralPath $b -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq 'Default' -or $_.Name -like 'Profile *' })) {\n        foreach ($s in @('Cache', 'Code Cache', 'GPUCache', 'Service Worker\\CacheStorage')) { $l += (Join-Path $p.FullName $s) }\n      }\n      foreach ($s in @('ShaderCache', 'GrShaderCache')) { $l += (Join-Path $b $s) }\n    }\n    foreach ($o in @((Join-Path $la 'Opera Software\\Opera Stable'), (Join-Path $la 'Opera Software\\Opera GX Stable'), (Join-Path $ra 'Opera Software\\Opera Stable'), (Join-Path $ra 'Opera Software\\Opera GX Stable'))) { foreach ($s in @('Cache', 'Code Cache', 'GPUCache')) { $l += (Join-Path $o $s) } }\n    foreach ($p in @(Get-ChildItem -LiteralPath (Join-Path $la 'Mozilla\\Firefox\\Profiles') -Directory -ErrorAction SilentlyContinue)) { $l += (Join-Path $p.FullName 'cache2') }\n  } elseif ($Type -eq 'apps') {\n    foreach ($d in @('discord', 'discordptb', 'discordcanary')) { foreach ($s in @('Cache', 'Code Cache', 'GPUCache')) { $l += (Join-Path $ra (Join-Path $d $s)) } }\n    $l += (Join-Path $la 'Spotify\\Data')\n    $l += (Join-Path $la 'Steam\\htmlcache')\n    $steam = Lire 'HKCU:\\Software\\Valve\\Steam' 'SteamPath'\n    if ($steam) { $l += (Join-Path $steam 'appcache\\httpcache') }\n    $l += @(Get-ChildItem -Path (Join-Path $la 'EpicGamesLauncher\\Saved') -Directory -Filter 'webcache*' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })\n    $l += (Join-Path $ra 'Microsoft\\Teams\\Cache')\n  } elseif ($Type -eq 'dumps') {\n    $l += @((Join-Path $env:SystemRoot 'MEMORY.DMP'), (Join-Path $env:SystemRoot 'Minidump'), (Join-Path $la 'CrashDumps'), (Join-Path $env:ProgramData 'Microsoft\\Windows\\WER\\ReportArchive'), (Join-Path $env:ProgramData 'Microsoft\\Windows\\WER\\ReportQueue'))\n  }\n  @($l | Where-Object { $_ -and (Test-Path -LiteralPath $_) })\n}\nfunction TailleMo([string[]]$Chemins) {\n  $t = 0\n  foreach ($c in $Chemins) { $t += [double]((Get-ChildItem -LiteralPath $c -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum) }\n  [int]($t / 1MB)\n}\nfunction AppCompat([string]$Chemin, [string]$Drapeau) {\n  $k = 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\Layers'\n  $v = ([string](Lire $k $Chemin)).Trim()\n  if ($v -match $Drapeau) { return }\n  if (-not $v) { $v = '~' } elseif ($v -notmatch '^~') { $v = '~ ' + $v }\n  Set-Reg $k $Chemin ($v + ' ' + $Drapeau) 'String'\n}\nfunction OptimiserApp([string]$Nom, [string[]]$Chemins, [string[]]$Quoi) {\n  if ($Chemins.Count -eq 0) { Info ($Nom + \" n'est pas installé sur ce PC (ou introuvable).\"); return }\n  foreach ($c in $Chemins) {\n    $leaf = Split-Path $c -Leaf\n    if ($Quoi -contains 'prio') { Set-Reg ('HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\' + $leaf + '\\PerfOptions') 'CpuPriorityClass' 6 }\n    if ($Quoi -contains 'gpu') { Set-Reg 'HKCU:\\Software\\Microsoft\\DirectX\\UserGpuPreferences' $c 'GpuPreference=2;' 'String' }\n    if ($Quoi -contains 'eco') { powercfg /powerthrottling disable /path \"$c\" 2>$null | Out-Null; if ($LASTEXITCODE -ne 0) { Info 'Mode efficacité : réglage absent de cette version de Windows.' } }\n    if ($Quoi -contains 'admin') { AppCompat $c 'RUNASADMIN' }\n    Ok ($Nom + ' : ' + $c)\n  }\n}\nfunction OptimiserObs([string[]]$Quoi) { OptimiserApp 'OBS' @(TrouverExe '^obs64\\.exe$' '^OBS Studio' '^obs-studio$|^OBS Studio$') $Quoi }\nfunction OptimiserTikTok([string[]]$Quoi) { OptimiserApp 'TikTok LIVE Studio' @(TrouverExe '^TikTok.*LIVE.*Studio.*\\.exe$' 'TikTok LIVE Studio' 'TikTok') $Quoi }\nfunction ObsOuvert { if (Get-Process -Name obs64, obs32 -ErrorAction SilentlyContinue) { Info 'OBS est ouvert : ferme OBS puis relance pour appliquer ce réglage.'; return $true }; return $false }\nfunction ObsProfils {\n  $l = @(Get-ChildItem -Path (Join-Path $env:APPDATA 'obs-studio\\basic\\profiles') -Filter basic.ini -Recurse -Depth 1 -File -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })\n  if ($l.Count -eq 0) { Info 'Aucun profil OBS trouvé (ouvre OBS une fois avant).' }\n  $l\n}\nfunction Set-Ini([string]$Fichier, [string]$Section, [string]$Cle, [string]$Valeur) {\n  $b = $Fichier + '.avant-brawk-opti'\n  if (-not (Test-Path -LiteralPath $b)) { Copy-Item -LiteralPath $Fichier -Destination $b -ErrorAction SilentlyContinue }\n  $o = [IO.File]::ReadAllBytes($Fichier)\n  $bom = $o.Length -ge 3 -and $o[0] -eq 0xEF -and $o[1] -eq 0xBB -and $o[2] -eq 0xBF\n  $lignes = New-Object 'System.Collections.Generic.List[string]'\n  foreach ($l in [IO.File]::ReadAllLines($Fichier)) { $lignes.Add($l) }\n  $debut = -1\n  for ($i = 0; $i -lt $lignes.Count; $i++) { if ($lignes[$i].Trim() -eq ('[' + $Section + ']')) { $debut = $i; break } }\n  if ($debut -lt 0) { $lignes.Add('[' + $Section + ']'); $lignes.Add($Cle + '=' + $Valeur) } else {\n    $fin = $lignes.Count\n    for ($i = $debut + 1; $i -lt $lignes.Count; $i++) { if ($lignes[$i].StartsWith('[')) { $fin = $i; break } }\n    $trouve = $false\n    for ($i = $debut + 1; $i -lt $fin; $i++) { if ($lignes[$i].StartsWith($Cle + '=')) { $lignes[$i] = $Cle + '=' + $Valeur; $trouve = $true; break } }\n    if (-not $trouve) { $lignes.Insert($debut + 1, $Cle + '=' + $Valeur) }\n  }\n  [IO.File]::WriteAllLines($Fichier, $lignes, (New-Object Text.UTF8Encoding($bom)))\n}\nfunction ObsIni([string]$Section, [string]$Cle, [string]$Valeur) {\n  if (ObsOuvert) { return }\n  foreach ($f in @(ObsProfils)) { Set-Ini $f $Section $Cle $Valeur; Ok ('Profil OBS : ' + (Split-Path (Split-Path $f -Parent) -Leaf)) }\n}\nfunction ObsEncodeur {\n  if (ObsOuvert) { return }\n  $g = @(Get-CimInstance Win32_VideoController | ForEach-Object { [string]$_.Name })\n  $enc = $null\n  if ($g -match 'NVIDIA') { $enc = 'nvenc' } elseif ($g -match 'Radeon (RX|Pro|\\d)') { $enc = 'amd' } elseif ($g -match 'Intel.*Arc') { $enc = 'qsv' } elseif ($g -match 'AMD|Radeon') { $enc = 'amd' } elseif ($g -match 'Intel') { $enc = 'qsv' }\n  if (-not $enc) { Info 'Carte graphique non reconnue : encodeur inchangé.'; return }\n  foreach ($f in @(ObsProfils)) {\n    $nom = Split-Path (Split-Path $f -Parent) -Leaf\n    if ((IniVal ([IO.File]::ReadAllText($f)) 'Output' 'Mode') -eq 'Advanced') { Info ('Profil ' + $nom + \" en mode Avancé : choisis l'encodeur de ta carte graphique dans Paramètres > Sortie.\"); continue }\n    Set-Ini $f 'SimpleOutput' 'StreamEncoder' $enc\n    Ok ('Profil ' + $nom + ' : encodeur ' + $enc)\n  }\n}\nfunction TikTokCache {\n  if (Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and ([IO.Path]::GetFileName($_.Path) -match '^TikTok.*LIVE.*Studio') }) { Info 'TikTok LIVE Studio est ouvert : ferme-le puis relance.'; return }\n  $n = 0\n  foreach ($base in @(Get-ChildItem -Path $env:APPDATA, $env:LOCALAPPDATA -Directory -Filter '*TikTok*' -ErrorAction SilentlyContinue)) {\n    foreach ($sous in @('Cache', 'Code Cache', 'GPUCache', 'DawnCache', 'DawnGraphiteCache', 'DawnWebGPUCache', 'GrShaderCache', 'ShaderCache')) {\n      $p = Join-Path $base.FullName $sous\n      if (Test-Path -LiteralPath $p) { Get-ChildItem -LiteralPath $p -Force -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue; $n++ }\n    }\n  }\n  if ($n) { Ok 'Cache vidé (tu restes connecté).' } else { Info 'Aucun cache de TikTok LIVE Studio trouvé.' }\n}\nfunction AnalyseDefender([string]$Type) {\n  try { Start-MpScan -ScanType $Type -ErrorAction Stop } catch { Info ('Analyse impossible : ' + $_.Exception.Message + ' Si tu as un autre antivirus, lance plutôt une analyse avec lui.'); return }\n  $actives = @(Get-MpThreat -ErrorAction SilentlyContinue | Where-Object { $_.IsActive })\n  if ($actives.Count -eq 0) { Ok 'Aucune menace active.'; return }\n  foreach ($t in $actives) { Write-Host ('   Menace : ' + $t.ThreatName) -ForegroundColor Yellow }\n  Remove-MpThreat -ErrorAction SilentlyContinue\n  Ok ([string]$actives.Count + ' menace(s) supprimée(s) ou mise(s) en quarantaine.')\n}\nfunction SupprimerMenace([string]$Id, [string[]]$Chemins) {\n  try { Remove-MpPreference -ThreatIDDefaultAction_Ids ([long]$Id) -ErrorAction Stop } catch {}\n  foreach ($c in $Chemins) { if ($c -and (Test-Path -LiteralPath $c)) { try { Start-MpScan -ScanType CustomScan -ScanPath $c -ErrorAction Stop } catch {} } }\n  Remove-MpThreat -ErrorAction SilentlyContinue\n  $reste = @(Get-MpThreat -ErrorAction SilentlyContinue | Where-Object { [string]$_.ThreatID -eq $Id -and $_.IsActive })\n  if ($reste.Count -eq 0) { Ok 'Menace supprimée.'; return }\n  foreach ($c in $Chemins) { if ($c -and (Test-Path -LiteralPath $c -PathType Leaf)) { Remove-Item -LiteralPath $c -Force -ErrorAction SilentlyContinue } }\n  Ok 'Fichiers de la menace supprimés.'\n}\nfunction SupprimerChemin([string]$Chemin) {\n  if (-not $Chemin -or -not (Test-Path -LiteralPath $Chemin)) { Info ('Déjà absent : ' + $Chemin); return }\n  $plein = (Get-Item -LiteralPath $Chemin -Force).FullName.TrimEnd('\\')\n  $proteges = @($env:SystemRoot, $env:ProgramFiles, [Environment]::GetFolderPath('ProgramFilesX86'), $env:ProgramData, $env:APPDATA, $env:LOCALAPPDATA, $env:USERPROFILE, $env:PUBLIC, $env:TEMP, $env:SystemDrive, [Environment]::GetFolderPath('Desktop'), (Join-Path $env:USERPROFILE 'Downloads'), [Environment]::GetFolderPath('MyDocuments'), (Join-Path $env:LOCALAPPDATA 'Programs'))\n  foreach ($p in $proteges) { if ($p -and $plein -ieq ([string]$p).TrimEnd('\\')) { Info ('Dossier système protégé, ignoré : ' + $plein); return } }\n  if ($plein.Length -le 3 -or $plein.StartsWith($env:SystemRoot + '\\', [StringComparison]::OrdinalIgnoreCase)) { Info ('Ignoré : ' + $plein); return }\n  Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and ($_.Path -ieq $plein -or $_.Path.StartsWith($plein + '\\', [StringComparison]::OrdinalIgnoreCase)) } | Stop-Process -Force -ErrorAction SilentlyContinue\n  Remove-Item -LiteralPath $plein -Recurse -Force -ErrorAction SilentlyContinue\n  if (Test-Path -LiteralPath $plein) { Info ('Une partie est bloquée et reste en place : ' + $plein) } else { Ok ('Supprimé : ' + $plein) }\n}\nfunction ViderCaches([string]$Type) {\n  $appli = @{ 'chrome' = 'Google\\Chrome'; 'msedge' = 'Microsoft\\Edge'; 'brave' = 'BraveSoftware'; 'opera' = 'Opera Software'; 'firefox' = 'Mozilla\\Firefox'; 'vivaldi' = 'Vivaldi'; 'Discord' = 'discord'; 'Spotify' = 'Spotify'; 'steam' = 'steam'; 'EpicGamesLauncher' = 'EpicGamesLauncher'; 'Teams' = 'Teams' }\n  $ouverts = @()\n  foreach ($k in $appli.Keys) { if (Get-Process -Name $k -ErrorAction SilentlyContinue) { $ouverts += $appli[$k] } }\n  $total = 0\n  $ignores = @()\n  foreach ($c in @(CheminsCache $Type)) {\n    $bloque = @($ouverts | Where-Object { $c -like ('*' + $_ + '*') }) | Select-Object -First 1\n    if ($bloque) { if ($ignores -notcontains $bloque) { $ignores += $bloque }; continue }\n    $total += TailleMo @($c)\n    Get-ChildItem -LiteralPath $c -Force -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue\n  }\n  Ok ([string]$total + ' Mo libérés.')\n  if ($ignores.Count -gt 0) { Info ('Ignorés car ouverts : ' + ($ignores -join ', ') + '. Ferme-les puis relance pour les nettoyer.') }\n}\nfunction NettoyageWindows([string[]]$Noms) {\n  $vc = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VolumeCaches'\n  if (-not (Test-Path (Join-Path $env:SystemRoot 'System32\\cleanmgr.exe'))) { Info 'Outil de nettoyage de Windows absent.'; return }\n  foreach ($k in @(Get-ChildItem -Path $vc -ErrorAction SilentlyContinue)) { Remove-ItemProperty -Path $k.PSPath -Name 'StateFlags0777' -ErrorAction SilentlyContinue }\n  $n = 0\n  foreach ($nom in $Noms) { $p = Join-Path $vc $nom; if (Test-Path $p) { New-ItemProperty -Path $p -Name 'StateFlags0777' -Value 2 -PropertyType DWord -Force | Out-Null; $n++ } }\n  if ($n -eq 0) { Info 'Rien à nettoyer.'; return }\n  $avant = (Get-PSDrive -Name C).Free\n  Start-Process -FilePath 'cleanmgr.exe' -ArgumentList '/sagerun:777' -Wait\n  $gain = [int](((Get-PSDrive -Name C).Free - $avant) / 1MB)\n  Ok ([string][math]::Max(0, $gain) + ' Mo libérés sur C:.')\n}\n$BiosFichier = Join-Path ([Environment]::GetFolderPath('Desktop')) 'BIOS-a-faire.txt'\n$script:BiosListe = @()\n$VersBios = $false\nfunction AFaireBios([string]$Titre, [string]$Texte) {\n  $script:BiosListe += ('[ ] ' + $Titre + [Environment]::NewLine + '    ' + $Texte + [Environment]::NewLine)\n  Ok 'Ajouté à BIOS-a-faire.txt sur ton Bureau.'\n}\nfunction EcrireBios {\n  if ($script:BiosListe.Count -eq 0) { return }\n  $entete = 'Brawk Opti : à faire dans le BIOS (' + (Get-Date -Format 'dd/MM/yyyy HH:mm') + ')' + [Environment]::NewLine + 'Pour entrer dans le BIOS : redémarre et appuie sur Suppr ou F2 dès l''allumage. Enregistre avec F10.' + [Environment]::NewLine + [Environment]::NewLine\n  [IO.File]::WriteAllText($BiosFichier, $entete + ($script:BiosListe -join [Environment]::NewLine), (New-Object Text.UTF8Encoding($true)))\n  Start-Process notepad.exe -ArgumentList ('\"' + $BiosFichier + '\"')\n}\nWrite-Host 'Brawk Opti' -ForegroundColor Magenta",
+ "footer": "Etape 'Terminé'\nEcrireBios\nOk ('Journal enregistré : ' + $journal)\nif ($VersBios) { Write-Host '@@BIOS@@' }\nWrite-Host '@@DONE@@'\nStop-Transcript | Out-Null\n}",
+ "scan": "[Console]::OutputEncoding = [Text.Encoding]::UTF8\n& {\n$ErrorActionPreference = 'SilentlyContinue'\n$ProgressPreference = 'SilentlyContinue'\nWrite-Host \"Analyse du PC en cours (lecture seule, rien n'est modifié)...\" -ForegroundColor Magenta\nif ($PSVersionTable.PSEdition -eq 'Core') { Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue }\nfunction Lire([string]$k, [string]$n) { try { (Get-Item -LiteralPath $k -ErrorAction Stop).GetValue($n) } catch { $null } }\nfunction IniVal([string]$t, [string]$s, [string]$k) {\n  if (-not $t) { return $null }\n  $m = [regex]::Match($t, '(?ms)^\\[' + [regex]::Escape($s) + '\\]\\s*$(.*?)(?=^\\[|\\z)')\n  if (-not $m.Success) { return $null }\n  $m2 = [regex]::Match($m.Groups[1].Value, '(?m)^' + [regex]::Escape($k) + '=(.*?)\\s*$')\n  if ($m2.Success) { $m2.Groups[1].Value } else { $null }\n}\nfunction TrouverExe([string]$Exe, [string]$Nom, [string]$Dossier) {\n  $res = @()\n  foreach ($p in @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and ([IO.Path]::GetFileName($_.Path) -match $Exe) })) { $res += $p.Path }\n  $dirs = @()\n  $cles = @('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*')\n  foreach ($a in @(Get-ItemProperty -Path $cles -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match $Nom })) {\n    if ($a.InstallLocation) { $dirs += ([string]$a.InstallLocation).Trim().Trim('\"') }\n    foreach ($v in @($a.DisplayIcon, $a.UninstallString)) { if ($v -and ([string]$v -match '^\"?([A-Za-z]:\\\\[^\",]+?\\.exe)')) { $dirs += (Split-Path $Matches[1] -Parent) } }\n  }\n  foreach ($racine in @($env:ProgramFiles, [Environment]::GetFolderPath('ProgramFilesX86'), (Join-Path $env:LOCALAPPDATA 'Programs'), $env:LOCALAPPDATA)) {\n    if ($racine -and (Test-Path -LiteralPath $racine)) { $dirs += @(Get-ChildItem -LiteralPath $racine -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $Dossier } | ForEach-Object { $_.FullName }) }\n  }\n  foreach ($d in @($dirs | Where-Object { $_ } | Sort-Object -Unique)) {\n    if (Test-Path -LiteralPath $d) { $res += @(Get-ChildItem -LiteralPath $d -Filter '*.exe' -Recurse -Depth 3 -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $Exe } | ForEach-Object { $_.FullName }) }\n  }\n  @($res | Where-Object { $_ } | Sort-Object -Unique)\n}\nfunction CheminsCache([string]$Type) {\n  $l = @()\n  $la = $env:LOCALAPPDATA\n  $ra = $env:APPDATA\n  if ($Type -eq 'nav') {\n    foreach ($b in @((Join-Path $la 'Google\\Chrome\\User Data'), (Join-Path $la 'Microsoft\\Edge\\User Data'), (Join-Path $la 'BraveSoftware\\Brave-Browser\\User Data'), (Join-Path $la 'Vivaldi\\User Data'))) {\n      foreach ($p in @(Get-ChildItem -LiteralPath $b -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq 'Default' -or $_.Name -like 'Profile *' })) {\n        foreach ($s in @('Cache', 'Code Cache', 'GPUCache', 'Service Worker\\CacheStorage')) { $l += (Join-Path $p.FullName $s) }\n      }\n      foreach ($s in @('ShaderCache', 'GrShaderCache')) { $l += (Join-Path $b $s) }\n    }\n    foreach ($o in @((Join-Path $la 'Opera Software\\Opera Stable'), (Join-Path $la 'Opera Software\\Opera GX Stable'), (Join-Path $ra 'Opera Software\\Opera Stable'), (Join-Path $ra 'Opera Software\\Opera GX Stable'))) { foreach ($s in @('Cache', 'Code Cache', 'GPUCache')) { $l += (Join-Path $o $s) } }\n    foreach ($p in @(Get-ChildItem -LiteralPath (Join-Path $la 'Mozilla\\Firefox\\Profiles') -Directory -ErrorAction SilentlyContinue)) { $l += (Join-Path $p.FullName 'cache2') }\n  } elseif ($Type -eq 'apps') {\n    foreach ($d in @('discord', 'discordptb', 'discordcanary')) { foreach ($s in @('Cache', 'Code Cache', 'GPUCache')) { $l += (Join-Path $ra (Join-Path $d $s)) } }\n    $l += (Join-Path $la 'Spotify\\Data')\n    $l += (Join-Path $la 'Steam\\htmlcache')\n    $steam = Lire 'HKCU:\\Software\\Valve\\Steam' 'SteamPath'\n    if ($steam) { $l += (Join-Path $steam 'appcache\\httpcache') }\n    $l += @(Get-ChildItem -Path (Join-Path $la 'EpicGamesLauncher\\Saved') -Directory -Filter 'webcache*' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })\n    $l += (Join-Path $ra 'Microsoft\\Teams\\Cache')\n  } elseif ($Type -eq 'dumps') {\n    $l += @((Join-Path $env:SystemRoot 'MEMORY.DMP'), (Join-Path $env:SystemRoot 'Minidump'), (Join-Path $la 'CrashDumps'), (Join-Path $env:ProgramData 'Microsoft\\Windows\\WER\\ReportArchive'), (Join-Path $env:ProgramData 'Microsoft\\Windows\\WER\\ReportQueue'))\n  }\n  @($l | Where-Object { $_ -and (Test-Path -LiteralPath $_) })\n}\nfunction TailleMo([string[]]$Chemins) {\n  $t = 0\n  foreach ($c in $Chemins) { $t += [double]((Get-ChildItem -LiteralPath $c -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum) }\n  [int]($t / 1MB)\n}\n$cs = Get-CimInstance Win32_ComputerSystem\n$os = Get-CimInstance Win32_OperatingSystem\n$cpu = Get-CimInstance Win32_Processor | Select-Object -First 1\n$mems = @(Get-CimInstance Win32_PhysicalMemory)\n$mem = $mems | Select-Object -First 1\n$cles = @('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*')\n$progs = @(Get-ItemProperty -Path $cles | Where-Object { $_.DisplayName -and $_.UninstallString -and $_.SystemComponent -ne 1 -and -not $_.ParentKeyName } | ForEach-Object {\n  $loc = ([string]$_.InstallLocation).Trim().Trim('\"')\n  if (-not $loc) { foreach ($v in @($_.DisplayIcon, $_.UninstallString)) { if ($v -and ([string]$v -notmatch 'msiexec') -and ([string]$v -match '^\"?([A-Za-z]:\\\\[^\",]+?\\.exe)')) { $loc = Split-Path $Matches[1] -Parent; break } } }\n  if ($loc -match '\\\\Windows\\\\|Package Cache|\\\\Installer\\\\|^[A-Za-z]:\\\\?$') { $loc = '' }\n  [pscustomobject]@{ n = ([string]$_.DisplayName).Trim(); p = ([string]$_.Publisher).Trim(); s = [int]($_.EstimatedSize / 1024); l = $loc.TrimEnd('\\') }\n} | Sort-Object n -Unique)\n$ignorer = @('PSPath', 'PSParentPath', 'PSChildName', 'PSDrive', 'PSProvider')\n$dem = @()\n$sources = @(\n  @('HKCU-Run', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run'),\n  @('HKLM-Run', 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run', 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run'),\n  @('HKLM-Run32', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run', 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run32')\n)\nforeach ($s in $sources) {\n  $props = Get-ItemProperty -Path $s[1]\n  if (-not $props) { continue }\n  foreach ($nom in $props.PSObject.Properties.Name) {\n    if ($ignorer -contains $nom) { continue }\n    $etat = Lire $s[2] $nom\n    $dem += [pscustomobject]@{ h = $s[0]; n = $nom; on = -not ($etat -and ($etat[0] -band 1)) }\n  }\n}\n$dossiers = @(\n  @('HKCU-Dossier', [Environment]::GetFolderPath('Startup'), 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\StartupFolder'),\n  @('HKLM-Dossier', [Environment]::GetFolderPath('CommonStartup'), 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\StartupFolder')\n)\nforeach ($d in $dossiers) {\n  foreach ($f in @(Get-ChildItem -Path $d[1] -File | Where-Object { $_.Name -ne 'desktop.ini' })) {\n    $etat = Lire $d[2] $f.Name\n    $dem += [pscustomobject]@{ h = $d[0]; n = $f.Name; on = -not ($etat -and ($etat[0] -band 1)) }\n  }\n}\n$sp = 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile'\n$gp = 'HKCU:\\Software\\Microsoft\\DirectX\\UserGpuPreferences'\n$reg = [pscustomobject]@{\n  gameMode = Lire 'HKCU:\\Software\\Microsoft\\GameBar' 'AutoGameModeEnabled'\n  hags = Lire 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers' 'HwSchMode'\n  dvr = Lire 'HKCU:\\System\\GameConfigStore' 'GameDVR_Enabled'\n  capture = Lire 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR' 'AppCaptureEnabled'\n  mouse = Lire 'HKCU:\\Control Panel\\Mouse' 'MouseSpeed'\n  transp = Lire 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize' 'EnableTransparency'\n  netThr = Lire $sp 'NetworkThrottlingIndex'\n  resp = Lire $sp 'SystemResponsiveness'\n  telem = Lire 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection' 'AllowTelemetry'\n  dop2p = Lire 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization' 'DODownloadMode'\n  copilot = Lire 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot' 'TurnOffWindowsCopilot'\n  widgets = Lire 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh' 'AllowNewsAndInterests'\n  ads = Lire 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager' 'SystemPaneSuggestionsEnabled'\n  bgapps = Lire 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy' 'LetAppsRunInBackground'\n  duck = Lire 'HKCU:\\Software\\Microsoft\\Multimedia\\Audio' 'UserDuckingPreference'\n  swap = [string](Lire $gp 'DirectXUserGlobalSettings')\n  pfAuto = [bool]$cs.AutomaticManagedPagefile\n  pfN = @(Get-CimInstance Win32_PageFileUsage).Count\n}\n$svc = [ordered]@{}\nforeach ($n in @('SysMain', 'WSearch', 'DiagTrack')) { $x = Get-Service -Name $n; $svc[$n] = if ($x) { [string]$x.StartType } else { 'absent' } }\n$disques = @(Get-PhysicalDisk | ForEach-Object { [pscustomobject]@{ n = [string]$_.FriendlyName; t = [string]$_.MediaType; b = [string]$_.BusType; g = [int]($_.Size / 1GB) } })\n$c = Get-PSDrive -Name C\n$tempMo = [int](((Get-ChildItem -Path $env:TEMP -Recurse -File -Force | Measure-Object -Property Length -Sum).Sum) / 1MB)\nWrite-Host '   Antivirus...'\n$def = $null\ntry {\n  $ms = Get-MpComputerStatus -ErrorAction Stop\n  $def = [pscustomobject]@{ av = [bool]$ms.AntivirusEnabled; rt = [bool]$ms.RealTimeProtectionEnabled; mode = [string]$ms.AMRunningMode; sig = [double]$ms.AntivirusSignatureAge; q = [double]$ms.QuickScanAge; f = [double]$ms.FullScanAge }\n} catch {}\n$av2 = @(Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntivirusProduct | ForEach-Object { [string]$_.displayName } | Where-Object { $_ -and $_ -notmatch 'Defender' })\n$menaces = @()\n$menErr = $false\ntry {\n  $noms = @{}\n  foreach ($t in @(Get-MpThreat -ErrorAction Stop)) { $noms[[string]$t.ThreatID] = $t }\n  $vus = @{}\n  foreach ($dt in @(Get-MpThreatDetection -ErrorAction Stop | Sort-Object InitialDetectionTime -Descending)) {\n    $id = [string]$dt.ThreatID\n    if ($vus.ContainsKey($id)) { continue }\n    $vus[$id] = 1\n    $t = $noms[$id]\n    $st = [int]$dt.ThreatStatusID\n    if (-not (($t -and $t.IsActive) -or (@(1, 5, 102, 103, 104, 105, 107) -contains $st))) { continue }\n    $menaces += [pscustomobject]@{ id = $id; n = $(if ($t) { [string]$t.ThreatName } else { 'Menace ' + $id }); st = $st; r = @(@($dt.Resources) | ForEach-Object { ([string]$_) -replace '^[A-Za-z]+:_', '' } | Where-Object { $_ } | Select-Object -First 5) }\n  }\n} catch { $menErr = $true }\n$excl = $null\ntry {\n  $mp = Get-MpPreference -ErrorAction Stop\n  if (-not (@($mp.ExclusionPath) -match '^N/A')) {\n    $excl = @()\n    foreach ($x in @($mp.ExclusionPath)) { if ($x) { $excl += [pscustomobject]@{ k = 'p'; v = [string]$x } } }\n    foreach ($x in @($mp.ExclusionProcess)) { if ($x) { $excl += [pscustomobject]@{ k = 'x'; v = [string]$x } } }\n    foreach ($x in @($mp.ExclusionExtension)) { if ($x) { $excl += [pscustomobject]@{ k = 'e'; v = [string]$x } } }\n  }\n} catch {}\nWrite-Host '   Fichiers suspects...'\n$rxRisque = 'kms[ ._-]?(auto|pico|tools?|net|spico)|\\bkms\\b|activat(or|eur)|\\bcrack(ed|s)?\\b|keygen|\\bhack(s|ed|er)?\\b|pro[ ._-]?unlocker|\\bcheat(s|er)?\\b(?![ ._-]?engine)|anyps5'\n$risques = @()\n$zones = @(\n  @([Environment]::GetFolderPath('Desktop'), 2), @((Join-Path $env:USERPROFILE 'Downloads'), 2), @([Environment]::GetFolderPath('MyDocuments'), 1),\n  @($env:APPDATA, 0), @($env:LOCALAPPDATA, 0), @($env:ProgramData, 0), @($env:ProgramFiles, 0), @([Environment]::GetFolderPath('ProgramFilesX86'), 0), @(($env:SystemDrive + '\\'), 0), @($env:TEMP, 0)\n)\nforeach ($z in $zones) {\n  if (-not $z[0] -or -not (Test-Path -LiteralPath $z[0])) { continue }\n  $el = if ($z[1] -gt 0) { Get-ChildItem -LiteralPath $z[0] -Recurse -Depth ($z[1] - 1) -Force } else { Get-ChildItem -LiteralPath $z[0] -Force }\n  foreach ($e in @($el | Where-Object { $_.Name -match $rxRisque })) {\n    if ($risques.Count -ge 40) { break }\n    $dedans = $false\n    foreach ($r0 in $risques) { if ($e.FullName.StartsWith($r0.c + '\\', [StringComparison]::OrdinalIgnoreCase) -or $e.FullName -ieq $r0.c) { $dedans = $true; break } }\n    if ($dedans) { continue }\n    $taille = if ($e.PSIsContainer) { [double]((Get-ChildItem -LiteralPath $e.FullName -Recurse -File -Force | Measure-Object -Property Length -Sum).Sum) } else { [double]$e.Length }\n    $risques += [pscustomobject]@{ c = $e.FullName; d = [bool]$e.PSIsContainer; s = [int]($taille / 1MB) }\n  }\n}\nWrite-Host '   OBS et TikTok LIVE Studio...'\n$lay = 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\Layers'\n$ifeo = 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\'\nfunction InfoApp([string]$ch) { [pscustomobject]@{ p = $ch; adm = [bool]([string](Lire $lay $ch) -match 'RUNASADMIN'); gpu = [bool]([string](Lire $gp $ch) -match 'GpuPreference=2'); prio = Lire ($ifeo + (Split-Path $ch -Leaf) + '\\PerfOptions') 'CpuPriorityClass' } }\n$obsCfg = @()\nforeach ($f in @(Get-ChildItem -Path (Join-Path $env:APPDATA 'obs-studio\\basic\\profiles') -Filter basic.ini -Recurse -Depth 1 -File)) {\n  $t = [IO.File]::ReadAllText($f.FullName)\n  $obsCfg += [pscustomobject]@{ p = $f.Directory.Name; m = IniVal $t 'Output' 'Mode'; e = IniVal $t 'SimpleOutput' 'StreamEncoder'; db = IniVal $t 'Output' 'DynamicBitrate' }\n}\nWrite-Host '   BIOS, pilotes et caches...'\n$bios = Get-CimInstance Win32_BIOS\n$carte = Get-CimInstance Win32_BaseBoard\n$nvBar = $null\n$smi = Get-Command nvidia-smi -ErrorAction SilentlyContinue\nif ($smi) { $q = (& $smi.Source -q -d MEMORY 2>$null) -join [char]10; if ($q -match '(?s)BAR1 Memory Usage.*?Total\\s*:\\s*(\\d+)') { $nvBar = [int]$Matches[1] } }\n$fw = [pscustomobject]@{\n  biosV = ([string]$bios.SMBIOSBIOSVersion).Trim()\n  biosD = $(if ($bios.ReleaseDate) { $bios.ReleaseDate.ToString('yyyy-MM-dd') } else { '' })\n  carteM = ([string]$carte.Manufacturer).Trim()\n  carteP = ([string]$carte.Product).Trim()\n  uefi = [bool]((Lire 'HKLM:\\SYSTEM\\CurrentControlSet\\Control' 'PEFirmwareType') -eq 2)\n  sb = Lire 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecureBoot\\State' 'UEFISecureBootEnabled'\n  bar = $nvBar\n}\n$gpuDrv = @(Get-CimInstance Win32_VideoController | ForEach-Object { [pscustomobject]@{ n = [string]$_.Name; v = [string]$_.DriverVersion; d = $(if ($_.DriverDate) { $_.DriverDate.ToString('yyyy-MM-dd') } else { '' }) } })\n$stream = [pscustomobject]@{\n  obs = @(TrouverExe '^obs64\\.exe$' '^OBS Studio' '^obs-studio$|^OBS Studio$' | ForEach-Object { InfoApp $_ })\n  tt = @(TrouverExe '^TikTok.*LIVE.*Studio.*\\.exe$' 'TikTok LIVE Studio' 'TikTok' | ForEach-Object { InfoApp $_ })\n  obsCfg = $obsCfg\n}\n$r = [pscustomobject]@{\n  v = 2\n  cpu = ([string]$cpu.Name).Trim()\n  coeurs = $cpu.NumberOfCores\n  threads = $cpu.NumberOfLogicalProcessors\n  gpu = @(Get-CimInstance Win32_VideoController | ForEach-Object { [string]$_.Name })\n  ecrans = @(Get-CimInstance Win32_VideoController | Where-Object { $_.CurrentRefreshRate -gt 0 } | ForEach-Object { [pscustomobject]@{ n = [string]$_.Name; hz = [int]$_.CurrentRefreshRate; max = [int]$_.MaxRefreshRate } })\n  ram = [int][math]::Round($cs.TotalPhysicalMemory / 1GB)\n  ramMhz = $mem.ConfiguredClockSpeed\n  ramType = $mem.SMBIOSMemoryType\n  ramN = $mems.Count\n  ramRated = $mem.Speed\n  fw = $fw\n  gpuDrv = $gpuDrv\n  trim = [string]((fsutil behavior query DisableDeleteNotify 2>$null) -join ' ')\n  winget = [bool](Get-Command winget -ErrorAction SilentlyContinue)\n  cacheNav = TailleMo @(CheminsCache 'nav')\n  cacheApps = TailleMo @(CheminsCache 'apps')\n  dumpsMo = TailleMo @(CheminsCache 'dumps')\n  winOld = [bool](Test-Path -LiteralPath ($env:SystemDrive + '\\Windows.old'))\n  os = [string]$os.Caption\n  build = [string]$os.BuildNumber\n  portable = [bool](Get-CimInstance Win32_Battery)\n  disques = $disques\n  cLibre = [int]($c.Free / 1GB)\n  cTotal = [int](($c.Used + $c.Free) / 1GB)\n  plan = ((powercfg /getactivescheme) | Out-String).Trim()\n  reg = $reg\n  svc = $svc\n  tempMo = $tempMo\n  def = $def\n  av2 = $av2\n  menaces = $menaces\n  menErr = $menErr\n  excl = $excl\n  risques = $risques\n  stream = $stream\n  progs = $progs\n  demarrage = $dem\n  appx = @(Get-AppxPackage | ForEach-Object { $_.Name })\n}\n$json = $r | ConvertTo-Json -Depth 6 -Compress\n[Console]::Out.Write('@@JSON@@' + $json)\n}",
+ "appVersion": "2.5.1",
+ "changelog": [
+  {
+   "v": "2.5.1",
+   "d": "2026-11-20",
+   "title": "Les launchers de jeux ne sont plus mis à jour par l'optimiseur",
+   "items": [
+    [
+     "Les deux",
+     "Corrigé : la mise à jour des logiciels pouvait désinstaller Epic Games Launcher (erreur 1603 à la réinstallation). Epic, Steam, EA, Ubisoft, Battle.net, Riot, GOG et Edge ne sont plus jamais mis à jour par l'optimiseur : ils se mettent à jour tout seuls."
+    ]
+   ]
+  },
+  {
+   "v": "2.5.0",
+   "d": "2026-11-20",
+   "title": "Onglet « Optimisation importante » et guide de la carte graphique",
+   "items": [
+    [
+     "Les deux",
+     "Nouvel onglet « Optimisation importante » : les actions qui changent le plus de choses sur ton PC, choisies d'après ta configuration (processeur, carte graphique, RAM, disques, écran, PC fixe ou portable) et classées de la plus importante à la moins importante. Chaque action explique pourquoi elle compte pour ton PC."
+    ],
+    [
+     "Les deux",
+     "Guide des réglages de ta carte graphique (NVIDIA, AMD ou Intel, selon ton PC) : mode d'alimentation, faible latence, G-SYNC ou FreeSync avec la bonne limite de FPS pour ton écran, DLSS, FSR, XeSS, plage de couleurs…"
+    ],
+    [
+     "Les deux",
+     "Ce qu'un script ne peut pas faire est indiqué à part, par exemple un écran réglé sous sa fréquence maximale."
+    ]
+   ]
+  },
+  {
+   "v": "2.4.0",
+   "d": "2026-11-20",
+   "title": "Onglet « Ma sélection » et interrupteurs Activé / Désactivé",
+   "items": [
+    [
+     "Les deux",
+     "Nouvel onglet « Ma sélection » : tout ce qui est coché au même endroit, rangé par catégorie. Tu peux décocher directement depuis cet onglet."
+    ],
+    [
+     "Les deux",
+     "Plus clair : les réglages ont maintenant un interrupteur avec « Activé » ou « Désactivé » écrit à côté, et ce qui s'installe (mises à jour de Windows, pilotes, programmes) a une vraie case à cocher."
+    ]
+   ]
+  },
+  {
+   "v": "2.3.2",
+   "d": "2026-11-20",
+   "title": "Tout l'important coché après l'analyse",
+   "items": [
+    [
+     "Les deux",
+     "Nouveau préréglage « Optimal », choisi automatiquement après chaque analyse : il coche tout ce qui compte pour la meilleure optimisation du PC (le recommandé, plus le nettoyage poussé, l'optimisation des disques, moins d'animations, les applis du Store bloquées en arrière-plan…), sans les réglages risqués. « Recommandé » s'appelle maintenant « Prudent »."
+    ]
+   ]
+  },
+  {
+   "v": "2.3.1",
+   "d": "2026-11-20",
+   "title": "Cache vidé automatiquement, fenêtre plus arrondie et corrigée",
+   "items": [
+    [
+     "Appli",
+     "Nettoyeur de RAM : avec « Nettoyer automatiquement » coché, le cache (la « Mise en cache » du Gestionnaire des tâches) est vidé tout de suite, puis à chaque vérification dès qu'il dépasse la limite choisie (1 Go par défaut). Les pages en attente d'écriture sont aussi vidées, pour que le cache baisse vraiment."
+    ],
+    [
+     "Appli",
+     "Bords de la fenêtre encore plus arrondis."
+    ],
+    [
+     "Appli",
+     "Corrigé : l'ancienne barre de titre Windows (avec les boutons réduire, agrandir, fermer) ne s'affiche plus par-dessus le haut de l'appli quand une fenêtre de dialogue s'ouvre ou quand l'appli perd le focus."
+    ]
+   ]
+  },
+  {
+   "v": "2.3.0",
+   "d": "2026-11-19",
+   "title": "Analyse complète et mises à jour en un clic",
+   "items": [
+    [
+     "Appli",
+     "Nouvel onglet Analyse, façon Driver Booster : il fait l'inventaire complet du PC (processeur, carte graphique, RAM, disques, écrans, réseau) et trouve les mises à jour Windows, les pilotes et les logiciels à mettre à jour."
+    ],
+    [
+     "Appli",
+     "Bouton « Tout mettre à jour » : télécharge et installe tout d'un coup, avec un point de restauration avant. Option pour tout installer automatiquement après chaque analyse."
+    ],
+    [
+     "Appli",
+     "Quand une nouvelle version sort, l'appli te le propose à l'ouverture (Oui / Non) et se met à jour toute seule."
+    ],
+    [
+     "Site",
+     "Le site se met à jour tout seul quand une nouvelle version est en ligne, sans perdre ton analyse ni tes cases cochées."
+    ],
+    [
+     "Les deux",
+     "Onglet Nouveautés, et deux nouvelles options dans Mises à jour : les mises à jour de Windows et les pilotes proposés par Windows Update."
+    ]
+   ]
+  },
+  {
+   "v": "2.2.0",
+   "d": "2026-11-19",
+   "title": "Nouveau design",
+   "items": [
+    [
+     "Appli",
+     "Fenêtre sur mesure sans barre Windows, menu de gauche avec icônes et compteurs, interrupteurs à la place des cases, tableau de bord avec score et fenêtres de dialogue assorties."
+    ],
+    [
+     "Site",
+     "Même design que l'appli : score de ton PC, cartes, interrupteurs et barre de préréglages qui suit le défilement."
+    ]
+   ]
+  },
+  {
+   "v": "2.1.0",
+   "d": "2026-11-19",
+   "title": "Nettoyage, RAM et BIOS",
+   "items": [
+    [
+     "Les deux",
+     "Nettoyage façon CCleaner : fichiers temporaires, caches des navigateurs et des launchers, corbeille."
+    ],
+    [
+     "Appli",
+     "Nettoyeur de RAM avec nettoyage automatique pendant que tu joues."
+    ],
+    [
+     "Les deux",
+     "Recommandations BIOS adaptées à ta carte mère et liste de diagnostic de ce qu'il reste à faire."
+    ]
+   ]
+  },
+  {
+   "v": "2.0.0",
+   "d": "",
+   "title": "Brawk Opti",
+   "items": [
+    [
+     "Les deux",
+     "Nouveau nom, nouveau logo, et l'appli s'installe en un clic (menu Démarrer, Bureau, désinstallation dans Paramètres)."
+    ]
+   ]
+  },
+  {
+   "v": "1.0.0",
+   "d": "",
+   "title": "Première version",
+   "items": [
+    [
+     "Les deux",
+     "Analyse du PC, sécurité et virus, réglages de jeu, OBS et TikTok LIVE Studio, programmes inutiles et démarrage."
+    ]
+   ]
+  }
+ ],
+ "topRules": [
+  {
+   "sel": "threat",
+   "why": "Defender a trouvé cette menace sur ton PC : à retirer en priorité."
+  },
+  {
+   "id": "def-rt",
+   "why": "La protection antivirus en temps réel est coupée : ton PC n'est plus protégé."
+  },
+  {
+   "sel": "riskprog",
+   "n": 3,
+   "why": "Crack ou outil de triche : ce genre de programme cache très souvent un virus."
+  },
+  {
+   "id": "bios-xmp",
+   "why": "Le plus gros gain gratuit pour ton PC : ta RAM tourne à {ramMhz} MT/s au lieu de sa vraie vitesse. Souvent 5 à 15 % de FPS en plus."
+  },
+  {
+   "id": "bios-rebar",
+   "when": "reco",
+   "why": "Ta {gpu} peut utiliser Resizable BAR (Smart Access Memory chez AMD), coupé chez toi : jusqu'à 10 % de FPS en plus dans certains jeux."
+  },
+  {
+   "id": "drv-gpu",
+   "when": "reco",
+   "why": "Le pilote de ta {gpu} a {drvMo} mois : les nouveaux corrigent des saccades et optimisent les jeux récents."
+  },
+  {
+   "id": "ultimate",
+   "when": "desktop",
+   "g": 1,
+   "why": "Ton PC est sur le plan « {plan} » : avec Performances ultimes, le processeur ne ralentit plus jamais en jeu."
+  },
+  {
+   "id": "hags",
+   "g": 1,
+   "why": "Ta {gpu} gère la planification GPU accélérée : moins de latence et parfois plus de FPS."
+  },
+  {
+   "id": "gamedvr",
+   "g": 1,
+   "why": "La Game Bar enregistre tes parties en fond : ça coûte des FPS pour rien."
+  },
+  {
+   "id": "mmcss",
+   "g": 1,
+   "why": "Windows donne la priorité processeur et carte graphique à tes jeux plutôt qu'aux programmes en fond."
+  },
+  {
+   "id": "gamemode",
+   "g": 1,
+   "why": "Le Mode Jeu bloque les mises à jour et les notifications pendant que tu joues."
+  },
+  {
+   "id": "obs-encoder",
+   "when": "x264",
+   "why": "Ton OBS encode avec le processeur (x264) : avec ta {gpu}, le stream ne te coûte presque plus de FPS."
+  },
+  {
+   "id": "ds-encoder",
+   "when": "x264",
+   "why": "Ton OBS encode avec le processeur (x264) : avec ta {gpu}, le stream ne te coûte presque plus de FPS."
+  },
+  {
+   "id": "pagefile",
+   "why": "Ton fichier d'échange est désactivé : les gros jeux peuvent planter quand la RAM est pleine."
+  },
+  {
+   "id": "trim-on",
+   "why": "Le TRIM est coupé : tes SSD ralentissent et s'usent plus vite."
+  },
+  {
+   "id": "mouse",
+   "g": 1,
+   "why": "Visée plus précise : le curseur suit exactement ta main."
+  },
+  {
+   "id": "netthrottle",
+   "g": 1,
+   "why": "Moins de ping et de micro-coupures dans les jeux en ligne."
+  },
+  {
+   "id": "nicpower",
+   "g": 1,
+   "why": "Évite les déconnexions quand Windows met la carte réseau en veille."
+  },
+  {
+   "id": "visual",
+   "when": "ram8",
+   "why": "Avec {ram} Go de RAM et {threads} threads, moins d'animations rend Windows nettement plus réactif."
+  },
+  {
+   "id": "bgapps",
+   "when": "ram16",
+   "why": "Avec {ram} Go de RAM, chaque appli qui tourne en fond se ressent en jeu."
+  },
+  {
+   "id": "copilot",
+   "when": "ram16",
+   "why": "Copilot, Recall et les Widgets tournent en fond : avec {ram} Go de RAM, ça se ressent."
+  },
+  {
+   "id": "clean-winold",
+   "why": "L'ancienne installation de Windows prend souvent 10 à 30 Go pour rien."
+  },
+  {
+   "id": "clean-wincache",
+   "when": "lowdisk",
+   "why": "Ton disque C: n'a plus que {cLibre} Go libres sur {cTotal} : Windows ralentit quand il est presque plein."
+  },
+  {
+   "id": "temp",
+   "when": "lowdisk",
+   "why": "Ton disque C: est presque plein : les fichiers temporaires libèrent de la place tout de suite."
+  },
+  {
+   "id": "dism",
+   "when": "lowdisk",
+   "why": "Libère souvent plusieurs Go de vieux composants Windows sur ton disque C: presque plein."
+  },
+  {
+   "id": "disk-opt",
+   "when": "hdd",
+   "why": "Tu as un disque dur classique : la défragmentation le rend plus rapide."
+  },
+  {
+   "sel": "badapp",
+   "n": 3,
+   "why": "Programme inutile qui tourne en fond et ralentit ton PC."
+  },
+  {
+   "sel": "startup",
+   "n": 3,
+   "why": "Se lance avec Windows pour rien : ton PC démarrera plus vite."
+  }
+ ],
+ "topManual": {
+  "hz": [
+   "Passer ton écran à {max} Hz",
+   "Ton écran tourne à {hz} Hz alors qu'il peut aller jusqu'à {max} Hz : c'est le réglage qui change le plus la fluidité. Paramètres > Système > Écran > Affichage avancé > Fréquence d'actualisation : choisis {max} Hz. Si {max} Hz n'apparaît pas, branche l'écran sur la carte graphique avec un câble DisplayPort."
+  ],
+  "ram1": [
+   "Ajouter une deuxième barrette de RAM",
+   "Tu n'as qu'une seule barrette de RAM : avec une deuxième identique (double canal), les FPS montent souvent de 10 à 20 % dans les jeux."
+  ]
+ },
+ "gpuGuide": {
+  "nvidia": {
+   "name": "NVIDIA",
+   "where": "Clic droit sur le Bureau > Panneau de configuration NVIDIA > Gérer les paramètres 3D > Paramètres globaux. Dans la NVIDIA App : Graphismes > Paramètres globaux.",
+   "tips": [
+    [
+     "Mode de gestion de l'alimentation",
+     "« Performances maximales préférées » : la carte reste à pleine vitesse en jeu, sans baisses de FPS quand elle redescend."
+    ],
+    [
+     "Mode de faible latence",
+     "« Activé ». Si le jeu propose NVIDIA Reflex, active plutôt Reflex dans le jeu (Activé + Boost) : c'est encore mieux."
+    ],
+    [
+     "Filtrage de texture - Qualité",
+     "« Hautes performances » : quelques FPS en plus, différence presque invisible."
+    ],
+    [
+     "Taille du cache de shaders",
+     "« 10 Go » ou « Illimité » : moins de saccades quand le jeu charge de nouveaux effets."
+    ],
+    [
+     "Fréquence de rafraîchissement préférée",
+     "« La plus élevée disponible »."
+    ],
+    [
+     "G-SYNC",
+     "Si ton écran est compatible : Affichage > Configurer G-SYNC > Activer. Puis Synchronisation verticale « Activée » dans le panneau, coupée dans les jeux, et Fréquence d'images maximale à {fpsCap}. Pas de déchirure et pas de latence en plus."
+    ],
+    [
+     "Plage de couleurs",
+     "Affichage > Modifier la résolution > Utiliser les paramètres de couleur NVIDIA > Plage dynamique de sortie « Complète » : couleurs moins délavées, surtout en HDMI."
+    ],
+    [
+     "DLSS",
+     "Dans les jeux qui le proposent, mets DLSS sur « Qualité » : gros gain de FPS pour une image presque identique."
+    ],
+    [
+     "Instant Replay",
+     "Dans la NVIDIA App, coupe l'Instant Replay si tu ne t'en sers pas : il enregistre en continu."
+    ]
+   ]
+  },
+  "amd": {
+   "name": "AMD",
+   "where": "Clic droit sur le Bureau > AMD Software: Adrenalin Edition > Jeux > Graphismes (réglages globaux).",
+   "tips": [
+    [
+     "Radeon Anti-Lag",
+     "« Activé » : moins de latence entre ta souris et l'écran. Dans les jeux compatibles Anti-Lag 2, active-le aussi dans le jeu."
+    ],
+    [
+     "Radeon Chill",
+     "« Désactivé » sur un PC fixe : il baisse volontairement les FPS quand tu bouges peu."
+    ],
+    [
+     "Radeon Boost",
+     "« Désactivé » : il baisse la résolution pendant les mouvements, l'image devient floue."
+    ],
+    [
+     "Attendre la synchronisation verticale",
+     "« Désactivé, sauf si l'application le spécifie »."
+    ],
+    [
+     "Qualité du filtrage de texture",
+     "« Performances » : quelques FPS en plus, différence presque invisible."
+    ],
+    [
+     "Mode de tessellation",
+     "« Optimisé AMD »."
+    ],
+    [
+     "AMD FreeSync",
+     "Onglet Affichage > AMD FreeSync « Activé » si ton écran est compatible, puis limite les FPS à {fpsCap} (dans le jeu ou avec Frame Rate Target Control). Pas de déchirure et pas de latence en plus."
+    ],
+    [
+     "Format de pixel",
+     "Onglet Affichage > Format de pixel « RGB 4:4:4 Format de pixel PC Standard (RGB complet) » : couleurs fidèles."
+    ],
+    [
+     "FSR et Fluid Motion Frames",
+     "Dans les jeux qui le proposent, mets FSR sur « Qualité » : gros gain de FPS. Fluid Motion Frames double les FPS affichés mais ajoute de la latence : évite-le dans les jeux compétitifs."
+    ],
+    [
+     "Replay instantané",
+     "Onglet Enregistrement : coupe le Replay instantané si tu ne t'en sers pas, il enregistre en continu."
+    ]
+   ]
+  },
+  "intel": {
+   "name": "Intel",
+   "where": "Menu Démarrer > Intel Graphics Software (Arc Control sur les anciens pilotes) > Graphismes.",
+   "tips": [
+    [
+     "Mode faible latence",
+     "« Activé » : moins de latence entre ta souris et l'écran."
+    ],
+    [
+     "Synchronisation verticale",
+     "Laisse le jeu décider, ou « Désactivée ». Avec un écran Adaptive Sync, active Adaptive Sync et limite les FPS à {fpsCap}."
+    ],
+    [
+     "Resizable BAR",
+     "Obligatoire pour les cartes Intel Arc : sans lui, les FPS chutent fortement. Vérifie l'onglet BIOS."
+    ],
+    [
+     "XeSS",
+     "Dans les jeux qui le proposent, mets XeSS sur « Qualité » : gros gain de FPS."
+    ],
+    [
+     "Pilote",
+     "Les pilotes Intel s'améliorent vite d'une version à l'autre : garde-les à jour (onglet Mises à jour)."
+    ]
+   ]
+  },
+  "common": [
+   [
+    "Carte graphique par jeu",
+    "Paramètres > Système > Écran > Graphiques : pour chaque jeu, choisis « Hautes performances ». Indispensable sur un portable qui a deux cartes graphiques."
+   ],
+   [
+    "Câble de l'écran",
+    "Branche l'écran sur la carte graphique (pas sur la carte mère), de préférence avec un câble DisplayPort : sinon tu perds des FPS et parfois les 144 Hz."
+   ]
+  ]
+ }
+}
