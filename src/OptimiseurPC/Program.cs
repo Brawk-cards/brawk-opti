@@ -22,6 +22,25 @@ internal static class Program
 			Updater.FinishSelfUpdate((args.Length > 1) ? args[1] : "");
 			return;
 		}
+		if (args.Length != 0 && args[0].Equals("/gaming-selftest", StringComparison.OrdinalIgnoreCase))
+		{
+			Environment.Exit(GamingMode.SelfTest((args.Length > 1) ? args[1] : "gaming-selftest.txt"));
+			return;
+		}
+		if (args.Length > 2 && args[0].Equals("/shot", StringComparison.OrdinalIgnoreCase))
+		{
+			MainForm.ShotPage = args[1];
+			MainForm.ShotFile = args[2];
+			Application.Run(new MainForm(hidden: false));
+			return;
+		}
+		for (int i = 0; i + 1 < args.Length; i++)
+		{
+			if (args[i].Equals("/page", StringComparison.OrdinalIgnoreCase))
+			{
+				MainForm.StartPage = args[i + 1];
+			}
+		}
 		bool flag = args.Any((string a) => a.Equals("/tray", StringComparison.OrdinalIgnoreCase));
 		bool createdNew = true;
 		Mutex obj = null;

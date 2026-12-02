@@ -93,8 +93,9 @@ internal class MainForm : ChromeForm
 
 	private Updater.Info pendingUpd;
 
-	private static readonly string[][] PAGES = new string[16][]
+	private static readonly string[][] PAGES = new string[17][]
 	{
+		new string[5] { "game", "Mode Gaming", "game", "Optimisation", "Un clic avant de jouer : ton PC passe en performances maximales, puis revient exactement comme avant" },
 		new string[5] { "scan", "Analyse", "search", "Accueil", "Inventaire du PC, mises à jour Windows, pilotes et logiciels" },
 		new string[5] { "pc", "Mon PC", "pc", "Accueil", "" },
 		new string[5] { "top", "Optimisation importante", "bolt", "Accueil", "Ce qui compte le plus pour ton PC, choisi d'après ta configuration" },
@@ -157,7 +158,31 @@ internal class MainForm : ChromeForm
 
 	private bool startHidden;
 
+	private readonly bool launchedHidden;
+
 	private bool quitting;
+
+	private GamingSettings gset;
+
+	private GamingMode gaming;
+
+	private readonly GameHero gameHero = new GameHero();
+
+	private bool gamingBusy;
+
+	private ToolStripMenuItem trayGame;
+
+	private SwitchRow alwaysRow;
+
+	private bool gameBalloonShown;
+
+	/// <summary>/page cle : page ouverte au lancement.</summary>
+	public static string StartPage;
+
+	/// <summary>/shot cle fichier.png : capture d'une page puis fermeture (contrôle visuel sur GitHub).</summary>
+	public static string ShotPage;
+
+	public static string ShotFile;
 
 	private RamSettings ram;
 
@@ -309,12 +334,35 @@ internal class MainForm : ChromeForm
 		{
 		}
 		Chrome.Main = this;
+		launchedHidden = hidden;
 		ram = RamSettings.Load(RamApi.Query().TotalMB);
+		gset = GamingSettings.Load();
+		gaming = new GamingMode(gset);
 		BuildChrome();
 		BuildPages();
 		BuildTray();
 		RebuildLists();
-		ShowPage("scan");
+		string first = ShotPage ?? StartPage;
+		if (first != null && first.StartsWith("game"))
+		{
+			first = "game";
+		}
+		ShowPage((first != null && pages.ContainsKey(first)) ? first : "scan");
+		SyncGamingUi();
+		if (ShotFile == null)
+		{
+			Timer gameBoot = new Timer
+			{
+				Interval = ((launchedHidden && gset.AlwaysOn) ? 25000 : 1500)
+			};
+			gameBoot.Tick += async (object s, EventArgs e) =>
+			{
+				gameBoot.Stop();
+				gameBoot.Dispose();
+				await GamingAtStartup();
+			};
+			gameBoot.Start();
+		}
 		Application.AddMessageFilter(new WheelFilter());
 		try
 		{
@@ -325,6 +373,11 @@ internal class MainForm : ChromeForm
 		}
 		Shown += (object s, EventArgs e) =>
 		{
+			if (ShotFile != null)
+			{
+				TakeShot();
+				return;
+			}
 			RebuildScan();
 			ShowWhatsNew();
 		};
@@ -549,7 +602,23 @@ internal class MainForm : ChromeForm
 
 	protected override void OnFormClosing(FormClosingEventArgs e)
 	{
-		if (!quitting && e.CloseReason == CloseReason.UserClosing && ram.Auto && tray != null)
+		if (!quitting && e.CloseReason == CloseReason.UserClosing && (gaming.Active || gamingBusy || gset.AlwaysOn) && tray != null)
+		{
+			e.Cancel = true;
+			Hide();
+			if (!gameBalloonShown)
+			{
+				gameBalloonShown = true;
+				try
+				{
+					tray.ShowBalloonTip(5000, "Le Mode Gaming reste actif", "Brawk Opti est dans les icônes cachées près de l'horloge. Clic droit sur son icône pour désactiver le Mode Gaming ou quitter.", ToolTipIcon.Info);
+				}
+				catch
+				{
+				}
+			}
+		}
+		else if (!quitting && e.CloseReason == CloseReason.UserClosing && ram.Auto && tray != null)
 		{
 			e.Cancel = true;
 			Hide();
@@ -679,7 +748,7 @@ internal class MainForm : ChromeForm
 		for (int i = 0; i < pAGES.Length; i++)
 		{
 			string text = pAGES[i][0];
-			if (!(text == "log") && !(text == "ram"))
+			if (!(text == "log") && !(text == "ram") && !(text == "game"))
 			{
 				RowsPanel rowsPanel = new RowsPanel
 				{
@@ -795,6 +864,7 @@ internal class MainForm : ChromeForm
 			lists["news"].Add(new NewsRow(item3, item3 == engine.Cat.Changelog[0]));
 		}
 		pages["ram"] = BuildRamPage();
+		pages["game"] = BuildGamePage();
 		XPanel xPanel = new XPanel
 		{
 			Dock = DockStyle.Fill,
@@ -847,7 +917,7 @@ internal class MainForm : ChromeForm
 		}
 		side.Selected = key;
 		side.Invalidate();
-		actionBar.Visible = key != "ram" && key != "scan" && key != "news";
+		actionBar.Visible = key != "ram" && key != "scan" && key != "news" && key != "game";
 		if (lists.TryGetValue(key, out var value))
 		{
 			value.Relayout();
@@ -1387,6 +1457,16 @@ internal class MainForm : ChromeForm
 			{
 				ShowFromTray();
 			});
+			trayGame = new ToolStripMenuItem("Mode Gaming")
+			{
+				Checked = gaming.Active,
+				Font = new Font(contextMenuStrip.Font, FontStyle.Bold)
+			};
+			trayGame.Click += async (object s, EventArgs e) =>
+			{
+				await ToggleGaming();
+			};
+			contextMenuStrip.Items.Add(trayGame);
 			contextMenuStrip.Items.Add("Nettoyer la RAM maintenant", null, (object s, EventArgs e) =>
 			{
 				CleanRam(manual: true);
@@ -1401,10 +1481,9 @@ internal class MainForm : ChromeForm
 			};
 			contextMenuStrip.Items.Add(trayAuto);
 			contextMenuStrip.Items.Add(new ToolStripSeparator());
-			contextMenuStrip.Items.Add("Quitter", null, (object s, EventArgs e) =>
+			contextMenuStrip.Items.Add("Quitter", null, async (object s, EventArgs e) =>
 			{
-				quitting = true;
-				Close();
+				await QuitApp();
 			});
 			tray = new NotifyIcon
 			{
@@ -1435,7 +1514,7 @@ internal class MainForm : ChromeForm
 	{
 		ramTimer.Stop();
 		ramTimer.Interval = Math.Max(5, ram.Interval) * 1000;
-		if (ram.Auto)
+		if (ram.Auto || (gaming != null && gaming.Active && gset.CleanRam))
 		{
 			ramTimer.Start();
 		}
@@ -1479,7 +1558,7 @@ internal class MainForm : ChromeForm
 		}
 		if (tray != null)
 		{
-			string text = "Brawk Opti · RAM libre " + Math.Round(ramInfo.FreePct) + " %" + (ram.Auto ? " · auto" : "");
+			string text = ((gaming != null && gaming.Active) ? "Brawk Opti · Mode Gaming · RAM libre " : "Brawk Opti · RAM libre ") + Math.Round(ramInfo.FreePct) + " %" + (ram.Auto ? " · auto" : "");
 			try
 			{
 				tray.Text = ((text.Length > 63) ? text.Substring(0, 63) : text);
@@ -1539,6 +1618,281 @@ internal class MainForm : ChromeForm
 		catch
 		{
 		}
+	}
+
+	// ================================================================== Mode Gaming
+
+	private Control BuildGamePage()
+	{
+		RowsPanel l = new RowsPanel
+		{
+			Dock = DockStyle.Fill
+		};
+		gameHero.ToggleClicked += async () =>
+		{
+			await ToggleGaming();
+		};
+		l.Add(gameHero);
+		l.Add(new GroupHeader("Ce que fait le Mode Gaming"));
+		l.Add(new SwitchRow("Plan d'alimentation au maximum", "Passe Windows en « Performances ultimes » : le processeur ne ralentit plus pour économiser. Ton plan habituel revient quand tu désactives.", "bolt", () => gset.PowerPlan, (bool v) =>
+		{
+			gset.PowerPlan = v;
+			gset.Save();
+		}));
+		l.Add(new SwitchRow("Fermer les programmes inutiles", "OneDrive, Dropbox, Google Drive, Teams, Skype, Widgets, Lien avec Windows, Copilot, Courrier, Adobe Creative Cloud et les outils de mise à jour. Ton jeu, Discord, Steam et les launchers, OBS, ta musique et ton navigateur ne sont jamais touchés. Ils sont relancés quand tu désactives.", "grid", () => gset.CloseApps, (bool v) =>
+		{
+			gset.CloseApps = v;
+			gset.Save();
+		}));
+		l.Add(new SwitchRow("Mettre en pause les services en arrière-plan", "Télémétrie, indexation de la recherche, file d'impression, rapports d'erreurs, assistant de compatibilité… Ils sont arrêtés, jamais désactivés, et redémarrent quand tu désactives. Windows Update, l'antivirus, le son et le réseau ne sont jamais touchés.", "layers", () => gset.PauseServices, (bool v) =>
+		{
+			gset.PauseServices = v;
+			gset.Save();
+		}));
+		l.Add(new SwitchRow("Réglages Windows pour le jeu", "Mode Jeu activé, priorité du processeur et de la carte graphique aux jeux, réseau sans bridage et enregistrement en arrière-plan de la Xbox Game Bar coupé. Les valeurs d'avant sont notées et remises à l'identique.", "sliders", () => gset.WinTweaks, (bool v) =>
+		{
+			gset.WinTweaks = v;
+			gset.Save();
+		}));
+		l.Add(new SwitchRow("Nettoyer la RAM", "Vide le cache de la RAM au lancement, puis automatiquement tant que le Mode Gaming est actif (avec les réglages du Nettoyeur de RAM).", "ram", () => gset.CleanRam, (bool v) =>
+		{
+			gset.CleanRam = v;
+			gset.Save();
+			ApplyRamTimer();
+		}));
+		l.Add(new SwitchRow("Priorité au jeu", "Le jeu en plein écran passe devant les programmes en arrière-plan. Sa priorité d'origine revient quand tu désactives.", "gauge", () => gset.Priority, (bool v) =>
+		{
+			gset.Priority = v;
+			gset.Save();
+		}));
+		l.Add(new GroupHeader("Options"));
+		bool installed = Installer.IsWindows && Installer.RunningInstalled;
+		alwaysRow = new SwitchRow("Toujours actif", installed ? "Le Mode Gaming reste activé tout le temps, même après un redémarrage : l'appli démarre avec Windows, réduite près de l'horloge. Coupe cette option puis clique sur le rond pour revenir à la normale." : "Le Mode Gaming reste activé tout le temps. Pour qu'il se relance après un redémarrage, installe d'abord l'appli avec « Installer sur ce PC » dans Mon PC.", "power", () => gset.AlwaysOn, async (bool v) =>
+		{
+			await SetAlwaysOn(v);
+		});
+		l.Add(alwaysRow);
+		l.Add(new NoteRow("Quand tu désactives le Mode Gaming, ton PC revient exactement comme avant : même plan d'alimentation, mêmes réglages, services redémarrés et programmes relancés. Tout est noté avant le moindre changement, même en cas de plantage ou de redémarrage. Si tu fermes la fenêtre, l'appli reste dans les icônes cachées près de l'horloge : clic droit sur son icône pour activer ou désactiver le Mode Gaming.", "info", Theme.Info));
+		lists["game"] = l;
+		return Shell("game", l);
+	}
+
+	private void SyncGamingUi()
+	{
+		bool on = gaming != null && gaming.Active;
+		if (!gameHero.Busy)
+		{
+			bool shownOn = gameHero.State == GameHero.St.On;
+			if (shownOn != on)
+			{
+				gameHero.SetIdle(on);
+			}
+			gameHero.Since = on ? FrDate(gaming.Since) : "";
+		}
+		side.Badges["game"] = on ? "ON" : "";
+		side.Invalidate();
+		if (trayGame != null)
+		{
+			trayGame.Checked = on;
+			trayGame.Text = on ? "Mode Gaming : actif (cliquer pour désactiver)" : "Activer le Mode Gaming";
+		}
+		alwaysRow?.Sync();
+		gameHero.Invalidate();
+	}
+
+	private static string FrDate(string iso)
+	{
+		if (DateTime.TryParseExact(iso, "yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d))
+		{
+			return d.ToString("d MMMM 'à' HH:mm", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"));
+		}
+		return "";
+	}
+
+	private void GameProgress(int i, string res)
+	{
+		if (IsDisposed || !IsHandleCreated)
+		{
+			return;
+		}
+		try
+		{
+			BeginInvoke((Action)(() =>
+			{
+				gameHero.SetStep(i, res);
+			}));
+		}
+		catch
+		{
+		}
+	}
+
+	/// <summary>Active ou désactive le Mode Gaming avec l'animation de chargement.</summary>
+	private async Task ToggleGaming(bool reapply = false)
+	{
+		if (gamingBusy)
+		{
+			return;
+		}
+		bool on = reapply || !gaming.Active;
+		gamingBusy = true;
+		gameHero.Begin(on);
+		SyncGamingUi();
+		Log(on ? (reapply ? "Mode Gaming : réactivation (Toujours actif)" : "Mode Gaming : activation") : "Mode Gaming : retour à la normale");
+		GamingMode.Report r = await Task.Run(() => on ? gaming.Activate(GameProgress, reapply) : gaming.Deactivate(GameProgress));
+		gamingBusy = false;
+		if (IsDisposed)
+		{
+			return;
+		}
+		gameHero.Finish(gaming.Active);
+		if (on && r.Closed.Count > 0)
+		{
+			Log("  Programmes fermés : " + string.Join(", ", r.Closed));
+		}
+		if (on && r.RamFreedMB > 0.0)
+		{
+			Log("  RAM libérée : " + RamApi.Gb(r.RamFreedMB));
+		}
+		foreach (string e in r.Errors)
+		{
+			Log("  " + e);
+		}
+		SyncGamingUi();
+		ApplyRamTimer();
+		RefreshRam();
+		if (!Visible && tray != null)
+		{
+			try
+			{
+				string msg = on ? ("Ton PC est prêt pour jouer." + ((r.AppsClosed > 0) ? (" " + r.AppsClosed + " programme(s) fermé(s).") : "") + ((r.RamFreedMB > 0.0) ? (" " + RamApi.Gb(r.RamFreedMB) + " de RAM libérés.") : "")) : "Ton PC est revenu exactement comme avant.";
+				tray.ShowBalloonTip(4000, on ? "Mode Gaming activé" : "Mode Gaming désactivé", msg, ToolTipIcon.Info);
+			}
+			catch
+			{
+			}
+		}
+	}
+
+	private async Task SetAlwaysOn(bool v)
+	{
+		gset.AlwaysOn = v;
+		gset.Save();
+		if (v)
+		{
+			if (Installer.IsWindows && Installer.RunningInstalled)
+			{
+				bool enabled = false;
+				try
+				{
+					enabled = AutoStart.Enabled;
+				}
+				catch
+				{
+				}
+				if (!enabled)
+				{
+					string err = AutoStart.Enable();
+					if (err != null)
+					{
+						Dialog.Show(this, "Impossible", "Le lancement au démarrage n'a pas pu être ajouté : " + err + " Le Mode Gaming reste actif jusqu'au prochain redémarrage.", "warn", "OK");
+					}
+				}
+			}
+			if (!gaming.Active)
+			{
+				await ToggleGaming();
+			}
+		}
+		SyncGamingUi();
+	}
+
+	/// <summary>Au lancement : relance le Mode Gaming s'il est « Toujours actif », sinon remet le PC comme avant s'il était resté actif (plantage, redémarrage).</summary>
+	private async Task GamingAtStartup()
+	{
+		if (gamingBusy)
+		{
+			return;
+		}
+		if (gset.AlwaysOn)
+		{
+			await ToggleGaming(reapply: true);
+		}
+		else if (gaming.Active)
+		{
+			Log("Mode Gaming resté actif (redémarrage ou fermeture) : je remets ton PC comme avant.");
+			await ToggleGaming();
+		}
+	}
+
+	private async Task QuitApp()
+	{
+		if (gamingBusy)
+		{
+			return;
+		}
+		if (gaming.Active && !gset.AlwaysOn)
+		{
+			await ToggleGaming();
+		}
+		else
+		{
+			gaming.Suspend();
+		}
+		quitting = true;
+		Close();
+	}
+
+	/// <summary>Capture de contrôle pour GitHub Actions : /shot page fichier.png (game-run = animation en cours, game-on = mode actif).</summary>
+	private void TakeShot()
+	{
+		if (ShotPage == "game-run")
+		{
+			gameHero.Begin(on: true);
+			gameHero.SetStep(0, "Sauvegardé");
+			gameHero.SetStep(1, "Performances max");
+			gameHero.SetStep(2, null);
+		}
+		else if (ShotPage == "game-on")
+		{
+			gameHero.Begin(on: true);
+			string[] demo = new string[6] { "Sauvegardé", "Performances max", "4 fermés", "6 en pause", "Mode Jeu activé", "3,2 Go libérés" };
+			for (int i = 0; i < demo.Length; i++)
+			{
+				gameHero.SetStep(i, demo[i]);
+			}
+			gameHero.Finish(active: true);
+			gameHero.Since = FrDate(DateTime.Now.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture));
+			side.Badges["game"] = "ON";
+		}
+		Timer t = new Timer
+		{
+			Interval = 1800
+		};
+		t.Tick += (object s, EventArgs e) =>
+		{
+			t.Stop();
+			try
+			{
+				using Bitmap bmp = new Bitmap(Width, Height);
+				DrawToBitmap(bmp, new Rectangle(0, 0, Width, Height));
+				Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(ShotFile)));
+				bmp.Save(ShotFile, System.Drawing.Imaging.ImageFormat.Png);
+			}
+			catch (Exception ex)
+			{
+				try
+				{
+					File.WriteAllText(ShotFile + ".err.txt", ex.ToString());
+				}
+				catch
+				{
+				}
+			}
+			quitting = true;
+			Close();
+		};
+		t.Start();
 	}
 
 	private Control BuildRamPage()

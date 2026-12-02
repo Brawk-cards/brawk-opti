@@ -83,6 +83,13 @@ internal static class Icons
 				};
 				switch (name)
 				{
+				case "game":
+					action2(2.5f, 7f, 19f, 11.5f, 5.5f);
+					action(7.5f, 10.5f, 7.5f, 15f);
+					action(5.25f, 12.75f, 9.75f, 12.75f);
+					action4(15.5f, 11.2f, 1.25f);
+					action4(17.8f, 13.9f, 1.25f);
+					break;
 				case "pc":
 					action2(3f, 4f, 18f, 12f, 2.5f);
 					action(12f, 16f, 12f, 20f);
