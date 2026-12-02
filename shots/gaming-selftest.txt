@@ -1,0 +1,77 @@
+﻿=== AVANT ===
+plan=8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
+reg AutoGameModeEnabled=none:
+reg AllowAutoGameMode=none:
+reg SystemResponsiveness=dword:20
+reg NetworkThrottlingIndex=dword:10
+reg GPU Priority=dword:8
+reg Priority=dword:2
+reg Scheduling Category=string:Medium
+reg SFIO Priority=string:Normal
+reg GameDVR_Enabled=none:
+reg AppCaptureEnabled=none:
+svc DiagTrack=Stopped
+svc WSearch=Stopped
+svc Spooler=Running
+svc MapsBroker=Stopped
+svc WerSvc=Stopped
+svc PcaSvc=Running
+svc Fax=absent
+svc RetailDemo=absent
+svc dmwappushservice=Stopped
+ON  Sauvegarde de ton PC tel qu'il est -> Sauvegardé
+ON  Plan d'alimentation au maximum -> Performances max
+ON  Fermeture des programmes inutiles -> Rien à fermer
+ON  Pause des services en arrière-plan -> 2 en pause
+ON  Réglages Windows pour le jeu -> Mode Jeu activé
+ON  Nettoyage de la RAM -> 3,5 Go libérés
+actif=True fermes= ram=3629Mo plan=Brawk Opti - Mode Gaming
+=== PENDANT ===
+plan=84005a09-73a9-40f6-a507-49b43e953f40
+reg AutoGameModeEnabled=dword:1
+reg AllowAutoGameMode=dword:1
+reg SystemResponsiveness=dword:10
+reg NetworkThrottlingIndex=dword:4294967295
+reg GPU Priority=dword:8
+reg Priority=dword:6
+reg Scheduling Category=string:High
+reg SFIO Priority=string:High
+reg GameDVR_Enabled=dword:0
+reg AppCaptureEnabled=dword:0
+svc DiagTrack=Stopped
+svc WSearch=Stopped
+svc Spooler=Stopped
+svc MapsBroker=Stopped
+svc WerSvc=Stopped
+svc PcaSvc=Stopped
+svc Fax=absent
+svc RetailDemo=absent
+svc dmwappushservice=Stopped
+OFF Relance de tes programmes -> Rien à relancer
+OFF Redémarrage des services -> 2 redémarrés
+OFF Réglages Windows d'origine -> Remis comme avant
+OFF Plan d'alimentation d'origine -> High performance
+OFF Vérification -> Comme avant
+=== APRES ===
+plan=8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
+reg AutoGameModeEnabled=none:
+reg AllowAutoGameMode=none:
+reg SystemResponsiveness=dword:20
+reg NetworkThrottlingIndex=dword:10
+reg GPU Priority=dword:8
+reg Priority=dword:2
+reg Scheduling Category=string:Medium
+reg SFIO Priority=string:Normal
+reg GameDVR_Enabled=none:
+reg AppCaptureEnabled=none:
+svc DiagTrack=Stopped
+svc WSearch=Stopped
+svc Spooler=Running
+svc MapsBroker=Stopped
+svc WerSvc=Stopped
+svc PcaSvc=Running
+svc Fax=absent
+svc RetailDemo=absent
+svc dmwappushservice=Stopped
+change_pendant=True restaure=True
+RESULTAT=OK

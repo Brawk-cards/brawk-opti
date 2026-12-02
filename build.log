@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored D:\a\brawk-opti\brawk-opti\src\BrawkOpti.csproj (in 360 ms).
+D:\a\brawk-opti\brawk-opti\src\OptimiseurPC\MainForm.cs(2562,4): warning CS4014: Because this call is not awaited, execution of the current method continues before the call is completed. Consider applying the 'await' operator to the result of the call. [D:\a\brawk-opti\brawk-opti\src\BrawkOpti.csproj]
+  BrawkOpti -> D:\a\brawk-opti\brawk-opti\out\BrawkOpti.exe
+
+Build succeeded.
+
+D:\a\brawk-opti\brawk-opti\src\OptimiseurPC\MainForm.cs(2562,4): warning CS4014: Because this call is not awaited, execution of the current method continues before the call is completed. Consider applying the 'await' operator to the result of the call. [D:\a\brawk-opti\brawk-opti\src\BrawkOpti.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.15
