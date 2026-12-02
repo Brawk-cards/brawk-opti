@@ -1,0 +1,83 @@
+name: build
+on:
+  push:
+    paths: ['patches/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Garder les fins de ligne du depot
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Appliquer les modifications envoyees
+        shell: pwsh
+        run: |
+          git config user.name 'brawk-opti-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          $applied = $false
+          foreach ($f in (Get-ChildItem patches -Filter *.b64 -ErrorAction SilentlyContinue | Sort-Object Name)) {
+            $bytes = [Convert]::FromBase64String((Get-Content $f.FullName -Raw))
+            $in = New-Object IO.MemoryStream(,$bytes)
+            $gz = New-Object IO.Compression.GZipStream($in, [IO.Compression.CompressionMode]::Decompress)
+            $out = New-Object IO.MemoryStream
+            $gz.CopyTo($out)
+            [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\p.patch", $out.ToArray())
+            git apply --whitespace=nowarn "$env:RUNNER_TEMP\p.patch"
+            if ($LASTEXITCODE -ne 0) { throw "La modification $($f.Name) ne s'applique pas" }
+            git rm -q $f.FullName
+            $applied = $true
+          }
+          if ($applied) { git add -A; git commit -q -m 'Applique les modifications envoyees' }
+      - name: Compiler
+        id: build
+        shell: pwsh
+        run: |
+          dotnet build src -c Release -o out 2>&1 | Tee-Object -FilePath build.log
+          if (-not (Test-Path out\BrawkOpti.exe)) { exit 1 }
+      - name: Autotest du Mode Gaming
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force shots | Out-Null
+          $p = Start-Process out\BrawkOpti.exe -ArgumentList '/gaming-selftest', "$pwd\shots\gaming-selftest.txt" -PassThru
+          if (-not $p.WaitForExit(240000)) { $p.Kill(); "TIMEOUT" | Add-Content shots\gaming-selftest.txt }
+          Get-Content shots\gaming-selftest.txt
+      - name: Captures d'ecran
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force shots | Out-Null
+          foreach ($pg in 'game', 'game-run', 'game-on', 'scan', 'pc', 'ram') {
+            $p = Start-Process out\BrawkOpti.exe -ArgumentList '/shot', $pg, "$pwd\shots\$pg.png" -PassThru
+            if (-not $p.WaitForExit(60000)) { $p.Kill() }
+          }
+          Get-ChildItem shots
+      - name: Exe pret a publier
+        if: steps.build.outcome == 'success'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release | Out-Null
+          Copy-Item out\BrawkOpti.exe release\BrawkOpti.exe -Force
+          $h = (Get-FileHash release\BrawkOpti.exe -Algorithm SHA256).Hash.ToLower()
+          $v = (Get-Item release\BrawkOpti.exe).VersionInfo.ProductVersion
+          "{`"v`":`"$v`",`"sha256`":`"$h`",`"size`":$((Get-Item release\BrawkOpti.exe).Length)}" | Set-Content release\build.json
+          Get-Content release\build.json
+      - name: Enregistrer le resultat
+        if: always()
+        shell: pwsh
+        run: |
+          git add -A build.log shots release 2>$null
+          git commit -q -m "Build automatique" 2>$null
+          git pull -q --rebase
+          git push
